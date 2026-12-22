@@ -433,9 +433,14 @@
       cursor: pointer;
       transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
     }
-    .opt-btn:hover:not(.locked) {
+    .opt-btn:hover:not(.locked):not(:disabled) {
       background-color: var(--surface-container-high);
       border-color: var(--primary);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+      opacity: 1;
+      color: var(--on-surface);
     }
     .opt-letter {
       display: inline-flex;
@@ -460,6 +465,9 @@
       font-size: var(--label-size);
       font-weight: 600;
       white-space: nowrap;
+    }
+    .opt-status:empty {
+      display: none;
     }
 
     .opt-btn.correct {
@@ -513,6 +521,31 @@
       color: var(--on-surface-variant);
       font-size: 0.9375rem;
       line-height: 1.55;
+      max-width: 68ch;
+    }
+
+    /* Disputed / Law Note Box */
+    .note-box {
+      background-color: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      border-left: 3px solid var(--data-3);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .note-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--data-3);
+    }
+    .note-body {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      line-height: 1.5;
       max-width: 68ch;
     }
 
@@ -641,6 +674,20 @@
       display: grid;
       gap: var(--space-md);
     }
+    .list-footer-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: var(--space-md);
+    }
+    .mobile-tools-bar {
+      display: none;
+    }
+    .collapsible-tools {
+      display: contents;
+    }
+    .mobile-sticky-nav {
+      display: none;
+    }
     .empty-state {
       background: var(--panel-gradient);
       border: var(--hairline);
@@ -674,10 +721,86 @@
       .workspace { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .page-grid { padding: var(--space-md); gap: var(--space-md); }
-      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .page-grid {
+        padding: 0.75rem 0.75rem calc(84px + env(safe-area-inset-bottom));
+        gap: var(--space-md);
+      }
+      .top-header {
+        padding-bottom: var(--space-sm);
+        gap: var(--space-sm);
+      }
+      .page-title { font-size: 1.3rem; }
+      .page-subtitle { display: none; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .mobile-tools-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-sm);
+        padding: 0.55rem 0.75rem;
+        background: var(--panel-gradient);
+        border: var(--hairline);
+        border-radius: var(--rounded);
+      }
+      .mobile-mini-stat {
+        font-family: var(--font-label);
+        font-size: 0.78rem;
+        color: var(--on-surface-variant);
+      }
+      .collapsible-tools {
+        display: grid;
+        gap: var(--space-md);
+      }
+      .collapsible-tools.collapsed {
+        display: none;
+      }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); }
       .panel, .q-card { padding: var(--space-md); }
+      .opt-btn {
+        grid-template-columns: 30px minmax(0, 1fr);
+        gap: 0.45rem 0.65rem;
+        padding: 0.7rem 0.75rem;
+      }
+      .opt-status {
+        grid-column: 2;
+        justify-self: start;
+        white-space: normal;
+        font-size: 0.72rem;
+      }
+      #focus-main .q-nav { display: none; }
       .kbd-hint { display: none; }
+      .list-footer-actions .btn { width: 100%; }
+      .mobile-sticky-nav {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: var(--space-sm);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        padding: 0.55rem 0.75rem calc(0.55rem + env(safe-area-inset-bottom));
+        background-color: rgba(12, 18, 20, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: var(--hairline-strong);
+      }
+      .mobile-sticky-nav .mob-pos-btn {
+        min-height: 44px;
+        border: var(--hairline);
+        background: var(--surface-container);
+        color: var(--on-surface);
+        border-radius: var(--rounded);
+        font-family: var(--font-label);
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0 0.6rem;
+        cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -704,6 +827,12 @@
       </div>
     </header>
 
+    <div class="mobile-tools-bar">
+      <span class="mobile-mini-stat" id="mobile-mini-stat">0/239 · 0%</span>
+      <button type="button" id="mobile-tools-toggle" class="btn btn-compact" aria-expanded="false" onclick="toggleMobileTools()">Bộ lọc &amp; Thống kê ▾</button>
+    </div>
+
+    <div id="collapsible-tools" class="collapsible-tools collapsed">
     <section class="metrics-grid" aria-label="Thống kê ôn tập">
       <div class="metric-tile">
         <span class="data-label">TIẾN ĐỘ TỔNG THỂ</span>
@@ -753,6 +882,7 @@
             <option value="unanswered">Chưa làm</option>
             <option value="wrong">Đã làm sai</option>
             <option value="marked">Đã đánh dấu</option>
+            <option value="disputed">Câu tranh cãi / Lưu ý (5)</option>
           </select>
         </div>
         <div class="field-group">
@@ -761,6 +891,7 @@
         </div>
       </div>
     </section>
+    </div>
 
     <section id="focus-view" class="workspace" aria-label="Luyện tập từng câu">
       <div id="focus-main"></div>
@@ -783,10 +914,12 @@
         <span class="data-label" id="list-summary-label">Hiển thị 239 câu hỏi</span>
         <div class="header-actions">
           <button type="button" id="toggle-reveal-btn" class="btn btn-compact" onclick="toggleRevealAll()">Hiện sẵn đáp án &amp; giải thích: BẬT</button>
-          <button type="button" id="load-more-btn" class="btn btn-compact hidden" onclick="loadMoreList()">Xem thêm câu</button>
         </div>
       </div>
       <div id="list-container" class="list-stack"></div>
+      <div class="list-footer-actions">
+        <button type="button" id="load-more-btn" class="btn btn-primary hidden" onclick="loadMoreList()">Xem thêm câu</button>
+      </div>
     </section>
 
     <footer class="source-footer">
@@ -794,6 +927,12 @@
       <span>Đối chiếu theo Hiến pháp 2013 (sửa đổi 2025), BLDS 2015, BLHS &amp; BLTTHS (sửa đổi 2025), BLLĐ 2019, Luật HN&amp;GĐ 2014, Luật SHTT (sửa đổi 2022), Luật DN (sửa đổi 2025), Luật Đất đai 2024, Luật BVMT 2020.</span>
     </footer>
   </main>
+
+  <nav id="mobile-sticky-nav" class="mobile-sticky-nav hidden" aria-label="Điều hướng câu hỏi trên điện thoại">
+    <button type="button" id="mob-prev-btn" class="btn btn-compact" onclick="stepQuestion(-1)">← Trước</button>
+    <button type="button" id="mob-pos-btn" class="mob-pos-btn" onclick="scrollToGrid()">Câu 1 (1/239)</button>
+    <button type="button" id="mob-next-btn" class="btn btn-primary btn-compact" onclick="stepQuestion(1)">Tiếp →</button>
+  </nav>
 
   <api-shim></api-shim>
   <script>
@@ -1120,7 +1259,7 @@
         `Tập trung dân chủ.`,
         `Độc lập và chỉ tuân theo pháp luật (đối với Tòa án).`,
         `Cả B và C.`
-      ],3,`Các cơ quan tư pháp tuân theo nguyên tắc tổ chức tập trung dân chủ (đặc biệt trong Viện kiểm sát) và nguyên tắc Thẩm phán, Hội thẩm xét xử độc lập và chỉ tuân theo pháp luật (Điều 103 Hiến pháp 2013).`],
+      ],3,`Điều 8 Hiến pháp 2013 quy định nguyên tắc chung tổ chức bộ máy nhà nước là tập trung dân chủ (riêng Viện kiểm sát nhân dân còn thực hiện nguyên tắc tập trung thống nhất lãnh đạo trong ngành theo Điều 7 Luật Tổ chức VKSND), còn Điều 103 Hiến pháp 2013 quy định Thẩm phán, Hội thẩm xét xử độc lập và chỉ tuân theo pháp luật.`],
       [52,1,`Mọi công dân đều bình đẳng trước pháp luật có nghĩa là:`,[
         `Mọi người đều có quyền và nghĩa vụ như nhau.`,
         `Mọi người đều được hưởng các phúc lợi như nhau.`,
@@ -1200,13 +1339,13 @@
         `02 năm.`,
         `05 năm.`,
         `06 tháng.`
-      ],0,`Điều 6 Luật Xử lý vi phạm hành chính quy định thời hiệu xử phạt VPHC thông thường là 01 năm (một số lĩnh vực đặc thù như thuế, xây dựng, SHTT, đất đai là 02 năm).`],
+      ],0,`Điều 6 Luật Xử lý vi phạm hành chính quy định thời hiệu xử phạt VPHC thông thường là 01 năm; một số lĩnh vực như xây dựng, SHTT, đất đai, môi trường là 02 năm (riêng lĩnh vực thuế thực hiện theo pháp luật về quản lý thuế: 02 năm với vi phạm thủ tục thuế, 05 năm với hành vi khai sai hoặc trốn thuế).`],
       [65,2,`Trong xử phạt vi phạm hành chính, mức phạt tiền đối với tổ chức gấp bao nhiêu lần mức phạt tiền đối với cá nhân?`,[
         `Bằng mức của cá nhân.`,
         `Gấp 02 lần.`,
         `Gấp 03 lần.`,
         `Gấp 05 lần.`
-      ],1,`Điều 23 khoản 1 Luật Xử lý vi phạm hành chính quy định đối với cùng một hành vi vi phạm hành chính thì mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân.`],
+      ],1,`Điểm đ khoản 1 Điều 3 Luật Xử lý vi phạm hành chính quy định đối với cùng một hành vi vi phạm hành chính thì mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân.`],
       [66,2,`Biện pháp "Buộc khôi phục lại tình trạng ban đầu" trong xử lý vi phạm hành chính thuộc nhóm nào?`,[
         `Hình thức xử phạt chính.`,
         `Hình thức xử phạt bổ sung.`,
@@ -1564,7 +1703,7 @@
         `Bồi thường thiệt hại nếu có.`,
         `Trách nhiệm dân sự do chậm thực hiện nghĩa vụ.`,
         `Cả A và B.`
-      ],3,`Theo Điều 357 và Điều 360 BLDS 2015, bên chậm thực hiện nghĩa vụ trả tiền phải trả lãi đối với số tiền chậm trả, đồng thời nếu gây thiệt hại thì phải bồi thường thiệt hại theo quy định.`],
+      ],2,`Theo khoản 1 Điều 351 và Điều 353 Bộ luật Dân sự 2015, bên có nghĩa vụ chậm thực hiện nghĩa vụ phải chịu trách nhiệm dân sự đối với bên có quyền (trách nhiệm dân sự do chậm thực hiện nghĩa vụ, bao gồm tiếp tục thực hiện nghĩa vụ, bồi thường thiệt hại nếu có, hoặc trả lãi nếu là nghĩa vụ trả tiền theo Điều 357).`],
       [125,4,`Hợp đồng tặng cho tài sản là hợp đồng:`,[
         `Có đền bù.`,
         `Không có đền bù.`,
@@ -1630,7 +1769,7 @@
         `Có mặt nguyên đơn và bị đơn.`,
         `Có đủ thành viên Hội đồng xét xử và Thư ký phiên tòa.`,
         `Có mặt đại diện Viện kiểm sát.`
-      ],2,`Theo Điều 222 và 226 BLTTDS 2015, phiên tòa chỉ được tiến hành khi có đủ thành viên Hội đồng xét xử và Thư ký phiên tòa (đương sự vắng mặt lần 2 hoặc có đơn xin xét xử vắng mặt vẫn có thể tiến hành).`],
+      ],2,`Theo Điều 51, Điều 227, Điều 228, Điều 236 và Điều 239 BLTTDS 2015, phiên tòa sơ thẩm dân sự chỉ được tiến hành khi có đủ thành viên Hội đồng xét xử và Thư ký phiên tòa (đương sự vắng mặt lần thứ hai không có lý do chính đáng hoặc có đơn đề nghị xét xử vắng mặt thì Tòa án vẫn có thể tiến hành xét xử).`],
       [136,4,`Án phí dân sự sơ thẩm do ai chịu?`,[
         `Nguyên đơn chịu.`,
         `Bị đơn chịu.`,
@@ -1642,7 +1781,7 @@
         `Tòa án nhân dân cấp tỉnh và Tòa án nhân dân cấp cao.`,
         `Tòa án nhân dân khu vực, Tòa án nhân dân cấp tỉnh, Tòa án nhân dân cấp cao và Tòa án nhân dân tối cao.`,
         `Chỉ có Tòa án nhân dân khu vực.`
-      ],2,`Theo Luật Tổ chức TAND sửa đổi và cải cách 2025 được cập nhật trong ngân hàng câu hỏi, hệ thống giải quyết gồm Tòa án nhân dân khu vực, TAND cấp tỉnh, TAND cấp cao và TAND tối cao.`],
+      ],2,`Chọn C là phương án gần nhất theo ý đồ biên soạn của bộ đề PDF gốc. Tuy nhiên, cần lưu ý theo Luật sửa đổi, bổ sung Luật Tổ chức TAND 2025 và Luật số 85/2025/QH15 sửa đổi BLTTDS (hiệu lực từ 01/07/2025), TAND cấp cao và TAND cấp huyện đã chấm dứt hoạt động — hệ thống TAND giải quyết vụ việc dân sự hiện hành chỉ còn 3 cấp: TAND tối cao, TAND cấp tỉnh và TAND khu vực.`],
       [138,4,`Xét xử phúc thẩm là việc:`,[
         `Tòa án cấp trên trực tiếp xét xử lại vụ án mà bản án, quyết định của Tòa án cấp sơ thẩm chưa có hiệu lực pháp luật bị kháng cáo, kháng nghị.`,
         `Xét xử lại vụ án đã có bản án hiệu lực pháp luật.`,
@@ -1776,7 +1915,7 @@
         `Giữa anh, chị, em với nhau.`,
         `Giữa vợ và chồng khi ly hôn.`,
         `Cả A, B và C, nếu có các điều kiện theo luật định.`
-      ],3,`Chương VII (Điều 107–115) Luật HN&GĐ 2014 quy định nghĩa vụ cấp dưỡng giữa cha mẹ và con, giữa anh chị em, giữa ông bà và cháu, giữa vợ và chồng khi ly hôn khi đáp ứng đủ điều kiện luật định.`],
+      ],3,`Chương VII (Điều 107–120, cụ thể các chủ thể tại Điều 107–115) Luật HN&GĐ 2014 quy định nghĩa vụ cấp dưỡng giữa cha mẹ và con, giữa anh chị em, giữa ông bà và cháu, giữa vợ và chồng khi ly hôn khi đáp ứng đủ điều kiện luật định.`],
       [160,5,`Mang thai hộ vì mục đích nhân đạo có được pháp luật Việt Nam cho phép không?`,[
         `Không.`,
         `Có, nhưng phải tuân theo các điều kiện nghiêm ngặt của pháp luật.`,
@@ -1880,7 +2019,7 @@
         `Người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động được xác định theo tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của người sử dụng lao động.`,
         `Lao động nữ mang thai.`,
         `Người lao động nghỉ phép năm.`
-      ],1,`Điều 36 khoản 1 điểm a BLLĐ 2019 cho phép NSDLĐ đơn phương chấm dứt HĐLĐ khi NLĐ thường xuyên không hoàn thành công việc theo tiêu chí đánh giá trong quy chế đã ban hành (các trường hợp A, C, D thuộc trường hợp cấm đơn phương tại Điều 37).`],
+      ],1,`Điều 36 khoản 1 điểm a BLLĐ 2019 cho phép NSDLĐ đơn phương chấm dứt HĐLĐ khi NLĐ thường xuyên không hoàn thành công việc theo tiêu chí đánh giá trong quy chế đã ban hành (C, D thuộc trường hợp cấm đơn phương tại Điều 37; riêng A chỉ được đơn phương nếu thời gian điều trị vượt quá giới hạn tại điểm b khoản 1 Điều 36).`],
       [177,6,`Tuổi tối thiểu của người lao động là:`,[
         `Đủ 13 tuổi.`,
         `Đủ 15 tuổi.`,
@@ -2000,13 +2139,13 @@
         `06 tháng một lần.`,
         `03 tháng một lần.`,
         `Ít nhất 01 năm một lần (và khi có yêu cầu của một hoặc các bên hoặc khi có vụ việc theo quy định của Bộ luật Lao động 2019).`
-      ],3,`Điều 63 khoản 2 BLLĐ 2019 quy định NSDLĐ phải tổ chức đối thoại tại nơi làm việc định kỳ ít nhất 01 năm một lần, khi có yêu cầu của một hoặc các bên, và khi có các vụ việc quy định tại các điều 36, 42, 44, 93, 104, 118.`],
+      ],3,`Điều 63 khoản 2 BLLĐ 2019 quy định NSDLĐ phải tổ chức đối thoại tại nơi làm việc định kỳ ít nhất 01 năm một lần, khi có yêu cầu của một hoặc các bên, và khi có các vụ việc quy định tại các điều 36, 42, 44, 93, 104, 118 và khoản 1 Điều 128.`],
       [197,6,`Người sử dụng lao động không được sử dụng người lao động làm thêm giờ trong trường hợp nào?`,[
         `Lao động nữ mang thai từ tháng thứ 7 trở đi (hoặc từ tháng thứ 6 nếu làm việc ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo).`,
         `Người chưa thành niên (đủ 15 đến dưới 18 tuổi).`,
         `Lao động nữ đang nuôi con dưới 12 tháng tuổi.`,
         `Cả A, B và C.`
-      ],3,`Điều 137 và Điều 147 BLLĐ 2019 cấm sử dụng làm thêm giờ đối với lao động nữ mang thai từ tháng thứ 7 (hoặc thứ 6 ở vùng sâu vùng xa), lao động nữ nuôi con dưới 12 tháng tuổi (trừ khi đồng ý? Không, luật cấm làm thêm giờ cả 2 trường hợp trừ người chưa thành niên một số nghề đặc thù) — cả A, B, C đều thuộc nhóm hạn chế/cấm làm thêm giờ.`],
+      ],3,`Chọn D theo nhóm đối tượng bị cấm/hạn chế làm thêm giờ trong bộ đề PDF gốc. Xét chặt theo BLLĐ 2019: điểm a khoản 1 Điều 137 cấm tuyệt đối làm thêm giờ với lao động nữ mang thai từ tháng thứ 7 (hoặc thứ 6 ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo); điểm b khoản 1 Điều 137 cấm với lao động nữ nuôi con dưới 12 tháng tuổi trừ trường hợp được NLĐ đồng ý; khoản 2 Điều 146 cho phép người đủ 15 đến dưới 18 tuổi làm thêm giờ ở một số nghề, công việc theo danh mục của Bộ LĐ-TB&XH.`],
       [198,6,`Tổng số giờ làm thêm của người lao động trong 01 tháng không quá bao nhiêu giờ theo Bộ luật Lao động 2019?`,[
         `20 giờ.`,
         `30 giờ.`,
@@ -2056,7 +2195,7 @@
         `Có khả năng phân biệt chủ thể kinh doanh mang tên đó với các chủ thể kinh doanh khác trong cùng lĩnh vực và khu vực kinh doanh.`,
         `Được sử dụng rộng rãi.`,
         `Có khả năng phân biệt và được sử dụng hợp pháp trong hoạt động kinh doanh.`
-      ],3,`Điều 6 khoản 3 điểm b và Điều 76 Luật SHTT quy định quyền đối với tên thương mại được xác lập trên cơ sở sử dụng hợp pháp tên thương mại đó và có khả năng phân biệt chủ thể kinh doanh trong cùng lĩnh vực, khu vực.`],
+      ],1,`Điều 76 Luật SHTT quy định nguyên văn điều kiện chung đối với tên thương mại được bảo hộ là phải có khả năng phân biệt chủ thể kinh doanh mang tên thương mại đó với chủ thể kinh doanh khác trong cùng lĩnh vực và khu vực kinh doanh (quyền được xác lập trên cơ sở sử dụng hợp pháp theo điểm b khoản 3 Điều 6).`],
       [206,7,`Đối tượng nào sau đây không được bảo hộ với danh nghĩa quyền tác giả?`,[
         `Tác phẩm văn học, nghệ thuật, khoa học.`,
         `Bài giảng, bài phát biểu.`,
@@ -2092,7 +2231,7 @@
         `75 năm kể từ khi tác phẩm được công bố lần đầu tiên (đối với tác phẩm điện ảnh, nhiếp ảnh, mỹ thuật ứng dụng; nếu chưa công bố trong 25 năm kể từ khi định hình thì là 100 năm kể từ khi định hình).`,
         `Suốt cuộc đời tác giả và 50 năm tiếp theo năm tác giả chết.`,
         `30 năm kể từ ngày sáng tạo.`
-      ],1,`Điều 27 khoản 2 điểm a Luật SHTT quy định tác phẩm điện ảnh, nhiếp ảnh, mỹ thuật ứng dụng, tác phẩm khuyết danh có thời hạn bảo hộ 75 năm kể từ khi công bố lần đầu (hoặc 100 năm kể từ khi định hình nếu chưa công bố trong 25 năm đầu).`],
+      ],1,`Điểm a khoản 2 Điều 27 Luật SHTT (sửa đổi 2022) quy định tác phẩm điện ảnh, nhiếp ảnh, mỹ thuật ứng dụng và tác phẩm khuyết danh có thời hạn bảo hộ 75 năm kể từ khi công bố lần đầu (hoặc 100 năm kể từ khi định hình nếu chưa công bố trong 25 năm đầu). Lưu ý: đề gốc PDF liệt kê nhầm "sân khấu" vào nhóm này — theo luật hiện hành, tác phẩm sân khấu được bảo hộ suốt cuộc đời tác giả và 50 năm tiếp theo năm tác giả chết.`],
       [212,7,`Chỉ dẫn địa lý là dấu hiệu dùng để chỉ sản phẩm có nguồn gốc từ:`,[
         `Một quốc gia cụ thể.`,
         `Một khu vực, địa phương, vùng lãnh thổ hay quốc gia cụ thể.`,
@@ -2140,7 +2279,7 @@
         `Quyền đặt tên cho tác phẩm; đứng tên thật hoặc bút danh; bảo vệ sự toàn vẹn của tác phẩm (trừ trường hợp có thỏa thuận khác theo luật định).`,
         `Quyền làm tác phẩm phái sinh.`,
         `Quyền cho thuê bản gốc hoặc bản sao chương trình máy tính.`
-      ],1,`Điều 45 khoản 2 Luật SHTT (sửa đổi 2022) quy định tác giả không được chuyển nhượng các quyền nhân thân tại các khoản 1, 2 và 4 Điều 19 (đặt tên, đứng tên, bảo vệ sự toàn vẹn), chỉ được chuyển nhượng quyền công bố tác phẩm.`],
+      ],1,`Điều 45 khoản 2 Luật SHTT (sửa đổi 2022) quy định tác giả không được chuyển nhượng các quyền nhân thân tại các khoản 1, 2 và 4 Điều 19 (đặt tên, đứng tên, bảo vệ sự toàn vẹn), chỉ được chuyển nhượng quyền công bố tác phẩm; riêng quyền đặt tên, khoản 1 Điều 19 (sửa đổi 2022) cho phép tác giả chuyển quyền sử dụng cho tổ chức, cá nhân nhận chuyển giao quyền tài sản.`],
 
       // PHẦN 9: LUẬT THƯƠNG MẠI & DOANH NGHIỆP
       [220,8,`Hoạt động thương mại là hoạt động nhằm mục đích:`,[
@@ -2267,7 +2406,16 @@
       ],2,`Điều 41 Luật Bảo vệ môi trường 2020 phân cấp thẩm quyền cấp giấy phép môi trường cho Bộ quản lý chuyên ngành (Bộ Tài nguyên & Môi trường / Bộ Nông nghiệp & Môi trường, Bộ Quốc phòng, Bộ Công an) và UBND cấp tỉnh/cấp địa phương tùy quy mô, tính chất dự án.`]
     ];
 
+    const DISPUTED_NOTES = {
+      124: `Gợi ý chọn C theo đúng khoản 1 Điều 351 và Điều 353 BLDS 2015 (áp dụng chung cho mọi loại nghĩa vụ dân sự bị chậm thực hiện). Tuy nhiên, một số barem trường đặt đáp án D ("Cả A và B") theo ngữ cảnh chậm nghĩa vụ trả tiền (Điều 357 & 360) — bạn nên đối chiếu lại barem của giảng viên.`,
+      137: `Chọn C chỉ mang tính khớp ý đồ biên soạn của bộ đề PDF gốc. Thực tế theo Luật sửa đổi, bổ sung Luật Tổ chức TAND 2025 và Luật số 85/2025/QH15 (hiệu lực 01/07/2025), TAND cấp cao và TAND cấp huyện đã chấm dứt hoạt động; hệ thống TAND hiện hành chỉ còn 3 cấp (TAND tối cao, TAND cấp tỉnh, TAND khu vực).`,
+      197: `Đề PDF gốc gom 3 nhóm vào đáp án D ("Cả A, B và C"). Tuy nhiên theo BLLĐ 2019: chỉ lao động nữ mang thai từ tháng thứ 7 (hoặc thứ 6 ở vùng sâu, vùng xa...) bị cấm tuyệt đối (điểm a khoản 1 Điều 137); lao động nữ nuôi con dưới 12 tháng tuổi vẫn được làm thêm nếu đồng ý (điểm b khoản 1 Điều 137); người từ đủ 15 đến dưới 18 tuổi được làm thêm ở một số nghề theo danh mục (khoản 2 Điều 146).`,
+      205: `Gợi ý chọn B vì chép sát nguyên văn Điều 76 Luật SHTT (điều kiện bảo hộ tên thương mại: phân biệt trong cùng lĩnh vực và khu vực kinh doanh). Một số đáp án khác chọn D vì gộp thêm điều kiện "sử dụng hợp pháp" tại điểm b khoản 3 Điều 6 — cần đối chiếu barem giảng viên.`,
+      211: `Đáp án B đúng theo mẫu câu của đề PDF gốc và đúng ngoặc đơn cho điện ảnh, nhiếp ảnh, mỹ thuật ứng dụng (75 năm từ khi công bố lần đầu hoặc 100 năm từ khi định hình theo điểm a khoản 2 Điều 27 Luật SHTT sửa đổi 2022). Lưu ý đề gốc gộp nhầm "sân khấu": theo luật hiện hành, tác phẩm sân khấu được bảo hộ suốt đời tác giả và 50 năm tiếp theo.`
+    };
+
     const LETTERS = ['A', 'B', 'C', 'D'];
+    const STORAGE_KEY = 'pldc_shtt_quiz_state_v2';
     let appState = {
       mode: 'focus', // 'focus' | 'list'
       partFilter: 'all',
@@ -2282,8 +2430,23 @@
     let filteredQuestions = [];
     let saveTimer = null;
 
+    function normalizeVi(str) {
+      return String(str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd');
+    }
+
+    const SEARCH_INDEX = new Map(
+      QUESTIONS.map(q => [
+        q[0],
+        normalizeVi(`câu ${q[0]} ${q[2]} ${q[3].join(' ')} ${q[5]} ${DISPUTED_NOTES[q[0]] || ''}`)
+      ])
+    );
+
     function getFiltered() {
-      const qTerm = appState.search.trim().toLowerCase();
+      const qTerm = normalizeVi(appState.search.trim());
       return QUESTIONS.filter(q => {
         if (appState.partFilter !== 'all' && q[1] !== Number(appState.partFilter)) return false;
         const ans = appState.answers[q[0]];
@@ -2291,28 +2454,75 @@
         if (appState.statusFilter === 'unanswered' && ans !== undefined) return false;
         if (appState.statusFilter === 'wrong' && (ans === undefined || ans === q[4])) return false;
         if (appState.statusFilter === 'marked' && !isMarked) return false;
+        if (appState.statusFilter === 'disputed' && !DISPUTED_NOTES[q[0]]) return false;
         if (qTerm) {
-          const hay = (`câu ${q[0]} ${q[2]} ${q[3].join(' ')} ${q[5]}`).toLowerCase();
+          const hay = SEARCH_INDEX.get(q[0]) || '';
           if (!hay.includes(qTerm)) return false;
         }
         return true;
       });
     }
 
+    function buildSavedPayload() {
+      return {
+        mode: appState.mode,
+        partFilter: appState.partFilter,
+        statusFilter: appState.statusFilter,
+        currentId: appState.currentId,
+        answers: appState.answers,
+        bookmarks: appState.bookmarks,
+        revealAllInList: appState.revealAllInList
+      };
+    }
+
+    function saveToLocalStorage() {
+      try {
+        if (typeof localStorage !== 'undefined') {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(buildSavedPayload()));
+        }
+      } catch (e) {
+        // ignore storage quota or private mode errors
+      }
+    }
+
+    function loadFromLocalStorage() {
+      try {
+        if (typeof localStorage === 'undefined') return null;
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applySavedState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.mode === 'focus' || saved.mode === 'list') appState.mode = saved.mode;
+      if (saved.partFilter !== undefined) appState.partFilter = String(saved.partFilter);
+      if (['all', 'unanswered', 'wrong', 'marked', 'disputed'].includes(String(saved.statusFilter))) {
+        appState.statusFilter = String(saved.statusFilter);
+      }
+      if (typeof saved.currentId === 'number' && Number.isInteger(saved.currentId)) {
+        appState.currentId = saved.currentId;
+      }
+      if (saved.answers && typeof saved.answers === 'object' && !Array.isArray(saved.answers)) {
+        appState.answers = saved.answers;
+      }
+      if (saved.bookmarks && typeof saved.bookmarks === 'object' && !Array.isArray(saved.bookmarks)) {
+        appState.bookmarks = saved.bookmarks;
+      }
+      if (typeof saved.revealAllInList === 'boolean') appState.revealAllInList = saved.revealAllInList;
+    }
+
     function scheduleSave() {
+      saveToLocalStorage();
       if (saveTimer) clearTimeout(saveTimer);
       saveTimer = setTimeout(async () => {
         if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
           try {
-            await window.notebookAppApi.setAppState({
-              mode: appState.mode,
-              partFilter: appState.partFilter,
-              statusFilter: appState.statusFilter,
-              currentId: appState.currentId,
-              answers: appState.answers,
-              bookmarks: appState.bookmarks,
-              revealAllInList: appState.revealAllInList
-            });
+            await window.notebookAppApi.setAppState(buildSavedPayload());
           } catch (e) {
             // ignore transient save errors
           }
@@ -2366,6 +2576,7 @@
       const userAns = appState.answers[id];
       const isAnswered = userAns !== undefined;
       const reveal = isAnswered || showAlways;
+      const isLocked = isAnswered || showAlways;
       const isMarked = !!appState.bookmarks[id];
 
       let optsHtml = '';
@@ -2382,8 +2593,9 @@
             statusText = 'Bạn chọn ✕';
           }
         }
+        const disabledAttr = isLocked ? ' disabled aria-disabled="true"' : '';
         optsHtml += `
-          <button type="button" class="${cls}" onclick="selectAnswer(${id}, ${i})">
+          <button type="button" class="${cls}"${disabledAttr} onclick="selectAnswer(${id}, ${i})">
             <span class="opt-letter">${LETTERS[i]}</span>
             <span class="opt-text">${escapeHtml(opts[i])}</span>
             <span class="opt-status">${statusText}</span>
@@ -2397,6 +2609,13 @@
           ? (isCorrect ? `Chính xác — Đáp án ${LETTERS[correctIdx]}` : `Chưa chính xác — Đáp án đúng là ${LETTERS[correctIdx]}`)
           : `Đáp án đúng: ${LETTERS[correctIdx]}`;
         const boxCls = isAnswered && !isCorrect ? 'exp-box wrong-tone' : 'exp-box';
+        const noteHtml = DISPUTED_NOTES[id]
+          ? `
+          <div class="note-box" role="note">
+            <div class="note-head">⚠ Lưu ý tranh cãi / Luật hiện hành</div>
+            <p class="note-body">${escapeHtml(DISPUTED_NOTES[id])}</p>
+          </div>`
+          : '';
         expHtml = `
           <div class="${boxCls}">
             <div class="exp-head">
@@ -2404,7 +2623,7 @@
               ${isAnswered ? `<button type="button" class="bookmark-btn" onclick="clearSingleAnswer(${id})">Làm lại câu này</button>` : ''}
             </div>
             <p class="exp-body">${escapeHtml(exp)}</p>
-          </div>`;
+          </div>${noteHtml}`;
       }
 
       return `
@@ -2508,8 +2727,78 @@
       container.innerHTML = html;
     }
 
-    function renderAll() {
-      filteredQuestions = getFiltered();
+    function updateMobileBars() {
+      const miniStat = document.getElementById('mobile-mini-stat');
+      if (miniStat) {
+        let answered = 0;
+        let correct = 0;
+        for (const q of QUESTIONS) {
+          const a = appState.answers[q[0]];
+          if (a !== undefined) {
+            answered++;
+            if (a === q[4]) correct++;
+          }
+        }
+        const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+        miniStat.textContent = `${answered}/${QUESTIONS.length} · Đúng ${acc}%`;
+      }
+
+      const toggleBtn = document.getElementById('mobile-tools-toggle');
+      const toolsBox = document.getElementById('collapsible-tools');
+      if (toggleBtn && toolsBox) {
+        const isOpen = !toolsBox.classList.contains('collapsed');
+        let activeFilters = 0;
+        if (appState.partFilter !== 'all') activeFilters++;
+        if (appState.statusFilter !== 'all') activeFilters++;
+        if (appState.search.trim()) activeFilters++;
+        const badge = activeFilters > 0 ? ` (${activeFilters})` : '';
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggleBtn.textContent = isOpen ? `Thu gọn bộ lọc ▴${badge}` : `Bộ lọc & Thống kê ▾${badge}`;
+      }
+
+      const stickyNav = document.getElementById('mobile-sticky-nav');
+      const prevBtn = document.getElementById('mob-prev-btn');
+      const nextBtn = document.getElementById('mob-next-btn');
+      const posBtn = document.getElementById('mob-pos-btn');
+      if (!stickyNav || !prevBtn || !nextBtn || !posBtn) return;
+
+      if (appState.mode !== 'focus' || filteredQuestions.length === 0) {
+        stickyNav.classList.add('hidden');
+        return;
+      }
+      stickyNav.classList.remove('hidden');
+      let idx = filteredQuestions.findIndex(q => q[0] === appState.currentId);
+      if (idx === -1) idx = 0;
+      const curQ = filteredQuestions[idx];
+      prevBtn.disabled = idx <= 0;
+      nextBtn.disabled = idx >= filteredQuestions.length - 1;
+      posBtn.textContent = `Câu ${curQ[0]} (${idx + 1}/${filteredQuestions.length})`;
+    }
+
+    function toggleMobileTools() {
+      const toolsBox = document.getElementById('collapsible-tools');
+      if (!toolsBox) return;
+      toolsBox.classList.toggle('collapsed');
+      updateMobileBars();
+    }
+
+    function scrollToFocusCard() {
+      const mainEl = document.getElementById('focus-main');
+      if (!mainEl) return;
+      const rect = mainEl.getBoundingClientRect();
+      if (rect.top < 12 || rect.top > window.innerHeight * 0.55) {
+        mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function scrollToGrid() {
+      const sidePanel = document.querySelector('.side-panel');
+      if (sidePanel) {
+        sidePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function renderViews() {
       updateMetrics();
 
       const focusView = document.getElementById('focus-view');
@@ -2531,6 +2820,12 @@
         listBtn.classList.add('active');
         renderListView();
       }
+      updateMobileBars();
+    }
+
+    function refreshFilterAndRender() {
+      filteredQuestions = getFiltered();
+      renderViews();
     }
 
     function escapeHtml(str) {
@@ -2543,7 +2838,7 @@
 
     function setMode(mode) {
       appState.mode = mode;
-      renderAll();
+      renderViews();
       scheduleSave();
     }
 
@@ -2555,7 +2850,7 @@
       if (statusEl) appState.statusFilter = statusEl.value;
       if (searchEl) appState.search = searchEl.value;
       appState.listLimit = 30;
-      renderAll();
+      refreshFilterAndRender();
       scheduleSave();
     }
 
@@ -2570,26 +2865,28 @@
       if (partEl) partEl.value = 'all';
       if (statusEl) statusEl.value = 'all';
       if (searchEl) searchEl.value = '';
-      renderAll();
+      refreshFilterAndRender();
       scheduleSave();
     }
 
     function selectAnswer(id, optIdx) {
+      if (appState.answers[id] !== undefined) return;
+      if (appState.mode === 'list' && appState.revealAllInList) return;
       appState.answers[id] = optIdx;
-      renderAll();
+      renderViews();
       scheduleSave();
     }
 
     function clearSingleAnswer(id) {
       delete appState.answers[id];
-      renderAll();
+      renderViews();
       scheduleSave();
     }
 
     function toggleBookmark(id) {
       if (appState.bookmarks[id]) delete appState.bookmarks[id];
       else appState.bookmarks[id] = true;
-      renderAll();
+      renderViews();
       scheduleSave();
     }
 
@@ -2599,12 +2896,16 @@
       const nextIdx = Math.max(0, Math.min(filteredQuestions.length - 1, (idx === -1 ? 0 : idx) + delta));
       appState.currentId = filteredQuestions[nextIdx][0];
       renderFocusView();
+      updateMobileBars();
+      scrollToFocusCard();
       scheduleSave();
     }
 
     function jumpToQuestion(id) {
       appState.currentId = id;
       renderFocusView();
+      updateMobileBars();
+      scrollToFocusCard();
       scheduleSave();
     }
 
@@ -2640,7 +2941,7 @@
       appState.answers = {};
       appState.bookmarks = {};
       appState.currentId = 1;
-      renderAll();
+      refreshFilterAndRender();
       scheduleSave();
     }
 
@@ -2681,21 +2982,20 @@
 
     async function initApp() {
       populatePartOptions();
+      let loaded = false;
       if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
         try {
           const saved = await window.notebookAppApi.getAppState();
-          if (saved && typeof saved === 'object') {
-            if (saved.mode === 'focus' || saved.mode === 'list') appState.mode = saved.mode;
-            if (saved.partFilter !== undefined) appState.partFilter = String(saved.partFilter);
-            if (saved.statusFilter !== undefined) appState.statusFilter = String(saved.statusFilter);
-            if (typeof saved.currentId === 'number') appState.currentId = saved.currentId;
-            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
-            if (saved.bookmarks && typeof saved.bookmarks === 'object') appState.bookmarks = saved.bookmarks;
-            if (typeof saved.revealAllInList === 'boolean') appState.revealAllInList = saved.revealAllInList;
+          if (saved && typeof saved === 'object' && Object.keys(saved).length > 0) {
+            applySavedState(saved);
+            loaded = true;
           }
         } catch (e) {
-          // fallback to clean initial state
+          // fallback to localStorage
         }
+      }
+      if (!loaded) {
+        applySavedState(loadFromLocalStorage());
       }
 
       const partEl = document.getElementById('part-select');
@@ -2703,7 +3003,7 @@
       if (partEl) partEl.value = appState.partFilter;
       if (statusEl) statusEl.value = appState.statusFilter;
 
-      renderAll();
+      refreshFilterAndRender();
 
       if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
         window.notebookAppApi.notifyAppReady();
