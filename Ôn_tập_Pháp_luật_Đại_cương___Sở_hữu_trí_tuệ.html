@@ -1,0 +1,2716 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="aurora">
+  <title>Ngân Hàng Trắc Nghiệm Pháp Luật Đại Cương &amp; Sở Hữu Trí Tuệ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Aurora palette */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      --data-1: #63c7d6;
+      --data-2: #87d69b;
+      --data-3: #e8b954;
+      --data-4: #f08c70;
+      --data-context: #415861;
+
+      /* Fonts (Vietnamese-ready) */
+      --font-headline: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+      --font-label: 'JetBrains Mono', 'Plus Jakarta Sans', monospace;
+
+      /* Shape & Style effects */
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, var(--surface-container) 0%, var(--surface-container-low) 100%);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.04em;
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --sage-border: color-mix(in srgb, var(--tertiary) 40%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --cyan-border: color-mix(in srgb, var(--primary) 42%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 13%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 42%, transparent);
+      --amber-tint: color-mix(in srgb, var(--data-3) 13%, transparent);
+      --amber-border: color-mix(in srgb, var(--data-3) 40%, transparent);
+
+      /* Shared semantic & focus tokens */
+      --positive: var(--tertiary);
+      --warning: var(--data-3);
+      --focus: var(--primary);
+
+      /* Tool type scale */
+      --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.15rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+    .title-block {
+      max-width: 65ch;
+    }
+    .page-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .page-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-danger-armed {
+      background-color: var(--error-tint);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .btn-compact {
+      min-height: 44px;
+      padding: 0 0.85rem;
+      font-size: 0.8125rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: 0 0.9rem;
+      border: none;
+      border-radius: calc(var(--rounded) - 2px);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover { color: var(--on-surface); }
+    .seg-btn.active {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Metrics strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .metric-tile {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .data-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+    .metric-val-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+    }
+    .metric-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+    .metric-sub.muted { color: var(--on-surface-variant); }
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      border-radius: var(--rounded-full);
+      background-color: var(--background);
+      border: var(--hairline);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Filter Bar */
+    .panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .controls-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+    .control-input, .control-select {
+      width: 100%;
+      min-height: 44px;
+      background-color: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      padding: 0 var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .control-select {
+      padding-right: 2rem;
+    }
+    .control-input:hover, .control-select:hover {
+      border-color: var(--primary);
+    }
+    .control-input::placeholder {
+      color: var(--secondary);
+    }
+
+    /* Workspace layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Question Card */
+    .q-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .q-tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-num-badge {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--cyan-tint);
+      border: 1px solid var(--cyan-border);
+      padding: 3px 10px;
+      border-radius: var(--rounded);
+    }
+    .q-part-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .bookmark-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .bookmark-btn:hover { border-color: var(--data-3); color: var(--on-surface); }
+    .bookmark-btn.active {
+      background: var(--amber-tint);
+      border-color: var(--amber-border);
+      color: var(--data-3);
+    }
+
+    .q-text {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      padding: 0.75rem var(--space-md);
+      text-align: left;
+      background-color: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(.locked) {
+      background-color: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+      flex-shrink: 0;
+    }
+    .opt-text {
+      line-height: 1.45;
+    }
+    .opt-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .opt-btn.correct {
+      background-color: var(--sage-tint);
+      border-color: var(--sage-border);
+    }
+    .opt-btn.correct .opt-letter {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .opt-btn.correct .opt-status { color: var(--tertiary); }
+
+    .opt-btn.wrong {
+      background-color: var(--error-tint);
+      border-color: var(--error-border);
+    }
+    .opt-btn.wrong .opt-letter {
+      background-color: var(--error);
+      border-color: var(--error);
+      color: var(--on-error);
+    }
+    .opt-btn.wrong .opt-status { color: var(--error); }
+
+    /* Explanation Box */
+    .exp-box {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .exp-box.wrong-tone {
+      border-left-color: var(--primary);
+    }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .exp-body {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      max-width: 68ch;
+    }
+
+    /* Footer Navigation */
+    .q-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .kbd-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Sidebar Navigator */
+    .side-panel {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .side-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .side-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      max-height: 430px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .num-cell {
+      min-height: 36px;
+      border-radius: calc(var(--rounded) - 2px);
+      border: var(--hairline);
+      background-color: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      position: relative;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .num-cell:hover { border-color: var(--primary); color: var(--on-surface); }
+    .num-cell.current {
+      border-color: var(--primary);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+    .num-cell.ok {
+      background-color: var(--sage-tint);
+      border-color: var(--sage-border);
+      color: var(--tertiary);
+    }
+    .num-cell.bad {
+      background-color: var(--error-tint);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .num-cell.marked::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 5px;
+      height: 5px;
+      border-radius: var(--rounded-full);
+      background-color: var(--data-3);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded-full);
+      display: inline-block;
+    }
+    .dot-ok { background-color: var(--tertiary); }
+    .dot-bad { background-color: var(--error); }
+    .dot-mark { background-color: var(--data-3); }
+
+    /* List Mode */
+    .list-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .list-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .empty-state {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .controls-row { grid-template-columns: 1fr; }
+      .workspace { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel, .q-card { padding: var(--space-md); }
+      .kbd-hint { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <header class="top-header">
+      <div class="title-block">
+        <h1 class="page-title">Ôn tập Pháp luật Đại cương &amp; Sở hữu trí tuệ</h1>
+        <p class="page-subtitle">239 câu hỏi trắc nghiệm thuộc 10 phần, kèm đáp án đối chiếu theo pháp luật Việt Nam hiện hành và giải thích chi tiết.</p>
+      </div>
+      <div class="header-actions">
+        <div class="segmented" role="group" aria-label="Chế độ hiển thị">
+          <button type="button" id="mode-focus-btn" class="seg-btn active" onclick="setMode('focus')">Luyện từng câu</button>
+          <button type="button" id="mode-list-btn" class="seg-btn" onclick="setMode('list')">Danh sách đáp án</button>
+        </div>
+        <button type="button" id="reset-btn" class="btn btn-compact" onclick="handleReset(this)">Xóa tiến độ</button>
+      </div>
+    </header>
+
+    <section class="metrics-grid" aria-label="Thống kê ôn tập">
+      <div class="metric-tile">
+        <span class="data-label">TIẾN ĐỘ TỔNG THỂ</span>
+        <div class="metric-val-row">
+          <span class="metric-value" id="stat-answered">0 / 239</span>
+          <span class="metric-sub muted" id="stat-pct">0%</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="stat-bar"></div>
+        </div>
+      </div>
+      <div class="metric-tile">
+        <span class="data-label">TRẢ LỜI ĐÚNG</span>
+        <div class="metric-val-row">
+          <span class="metric-value" id="stat-correct">0</span>
+          <span class="metric-sub" id="stat-acc">0% chính xác</span>
+        </div>
+      </div>
+      <div class="metric-tile">
+        <span class="data-label">CÂU LÀM SAI</span>
+        <div class="metric-val-row">
+          <span class="metric-value" id="stat-wrong">0</span>
+          <span class="metric-sub muted">Cần ôn lại</span>
+        </div>
+      </div>
+      <div class="metric-tile">
+        <span class="data-label">ĐÁNH DẤU ÔN LẠI</span>
+        <div class="metric-val-row">
+          <span class="metric-value" id="stat-marked">0</span>
+          <span class="metric-sub muted" id="stat-scope">Đang xem: 239 câu</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Bộ lọc câu hỏi">
+      <div class="controls-row">
+        <div class="field-group">
+          <label class="field-label" for="part-select">CHỌN PHẦN HỌC (10 PHẦN)</label>
+          <select id="part-select" class="control-select" onchange="applyFilters()">
+            <option value="all">Tất cả 10 phần (239 câu)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="status-select">TRẠNG THÁI ÔN TẬP</label>
+          <select id="status-select" class="control-select" onchange="applyFilters()">
+            <option value="all">Tất cả câu hỏi</option>
+            <option value="unanswered">Chưa làm</option>
+            <option value="wrong">Đã làm sai</option>
+            <option value="marked">Đã đánh dấu</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="search-input">TÌM CÂU HỎI HOẶC TỪ KHÓA</label>
+          <input id="search-input" class="control-input" type="search" placeholder="Ví dụ: 108, Hiến pháp, sáng chế…" oninput="applyFilters()">
+        </div>
+      </div>
+    </section>
+
+    <section id="focus-view" class="workspace" aria-label="Luyện tập từng câu">
+      <div id="focus-main"></div>
+      <aside class="side-panel" aria-label="Bảng chọn nhanh câu hỏi">
+        <div class="side-head">
+          <h2 class="side-title">Mục lục câu hỏi</h2>
+          <span class="data-label" id="grid-count-label">239 câu</span>
+        </div>
+        <div class="num-grid" id="num-grid"></div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="dot dot-ok"></span>Đúng</span>
+          <span class="legend-item"><span class="dot dot-bad"></span>Sai</span>
+          <span class="legend-item"><span class="dot dot-mark"></span>Đánh dấu</span>
+        </div>
+      </aside>
+    </section>
+
+    <section id="list-view" class="hidden" aria-label="Danh sách câu hỏi và đáp án">
+      <div class="list-toolbar">
+        <span class="data-label" id="list-summary-label">Hiển thị 239 câu hỏi</span>
+        <div class="header-actions">
+          <button type="button" id="toggle-reveal-btn" class="btn btn-compact" onclick="toggleRevealAll()">Hiện sẵn đáp án &amp; giải thích: BẬT</button>
+          <button type="button" id="load-more-btn" class="btn btn-compact hidden" onclick="loadMoreList()">Xem thêm câu</button>
+        </div>
+      </div>
+      <div id="list-container" class="list-stack"></div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Nguồn nội dung: Ngân hàng câu hỏi trắc nghiệm Pháp luật đại cương và Sở hữu trí tuệ (239 câu, 10 phần).</span>
+      <span>Đối chiếu theo Hiến pháp 2013 (sửa đổi 2025), BLDS 2015, BLHS &amp; BLTTHS (sửa đổi 2025), BLLĐ 2019, Luật HN&amp;GĐ 2014, Luật SHTT (sửa đổi 2022), Luật DN (sửa đổi 2025), Luật Đất đai 2024, Luật BVMT 2020.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PARTS = [
+      `Phần 1: Những vấn đề chung về Nhà nước và Pháp luật`,
+      `Phần 2: Luật Hiến pháp`,
+      `Phần 3: Luật Hành chính`,
+      `Phần 4: Luật Hình sự & Tố tụng hình sự`,
+      `Phần 5: Luật Dân sự & Tố tụng dân sự`,
+      `Phần 6: Luật Hôn nhân và Gia đình`,
+      `Phần 7: Luật Lao động`,
+      `Phần 8: Luật Sở hữu trí tuệ`,
+      `Phần 9: Luật Thương mại & Doanh nghiệp`,
+      `Phần 10: Luật Đất đai & Môi trường`
+    ];
+
+    // [id, partIdx (0-9), question, [A, B, C, D], correctIdx (0-3), explanation]
+    const QUESTIONS = [
+      // PHẦN 1
+      [1,0,`Theo quan điểm của chủ nghĩa Mác – Lênin, nguyên nhân sâu xa dẫn đến sự ra đời của Nhà nước là:`,[
+        `Sự xuất hiện của tôn giáo và nhu cầu quản lý cộng đồng.`,
+        `Sự phát triển của lực lượng sản xuất dẫn đến chế độ tư hữu và sự phân hóa giai cấp đối kháng.`,
+        `Nhu cầu chống giặc ngoại xâm và trị thủy.`,
+        `Sự thỏa thuận tự nguyện giữa các thành viên trong thị tộc.`
+      ],1,`Theo học thuyết Mác – Lênin, nguyên nhân sâu xa (kinh tế) là sự phát triển của lực lượng sản xuất làm nảy sinh chế độ tư hữu; nguyên nhân trực tiếp (xã hội) là mâu thuẫn giai cấp đối kháng không thể điều hòa.`],
+      [2,0,`Bản chất của Nhà nước bao gồm hai thuộc tính cơ bản nào?`,[
+        `Tính giai cấp và tính xã hội.`,
+        `Tính cưỡng chế và tính tự nguyện.`,
+        `Tính quyền lực và tính dân chủ.`,
+        `Tính thống nhất và tính phân quyền.`
+      ],0,`Nhà nước vừa là bộ máy bảo vệ lợi ích của giai cấp thống trị (tính giai cấp), vừa thực hiện quản lý các công việc chung của cộng đồng (tính xã hội).`],
+      [3,0,`Chức năng đối nội và chức năng đối ngoại của Nhà nước được phân loại căn cứ vào:`,[
+        `Lĩnh vực hoạt động của Nhà nước.`,
+        `Phạm vi lãnh thổ tác động của quyền lực nhà nước.`,
+        `Hình thức thực hiện quyền lực nhà nước.`,
+        `Tính chất pháp lý của hoạt động nhà nước.`
+      ],1,`Căn cứ vào phạm vi tác động (bên trong hay bên ngoài biên giới lãnh thổ quốc gia), chức năng nhà nước chia thành chức năng đối nội và chức năng đối ngoại.`],
+      [4,0,`Hình thức nhà nước bao gồm ba yếu tố cấu thành nào?`,[
+        `Hình thức chính thể, hình thức cấu trúc nhà nước và chế độ chính trị.`,
+        `Lập pháp, hành pháp và tư pháp.`,
+        `Trung ương, địa phương và cơ sở.`,
+        `Quân chủ, cộng hòa và liên bang.`
+      ],0,`Hình thức nhà nước là cách thức tổ chức và phương pháp thực hiện quyền lực nhà nước, gồm 3 yếu tố: hình thức chính thể, hình thức cấu trúc và chế độ chính trị.`],
+      [5,0,`Hình thức chính thể của Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam là:`,[
+        `Quân chủ lập hiến.`,
+        `Cộng hòa tổng thống.`,
+        `Cộng hòa xã hội chủ nghĩa.`,
+        `Cộng hòa đại nghị.`
+      ],2,`Theo Hiến pháp 2013, Việt Nam là Nhà nước pháp quyền xã hội chủ nghĩa với chính thể Cộng hòa xã hội chủ nghĩa, quyền lực thuộc về Nhân dân.`],
+      [6,0,`Xét về hình thức cấu trúc nhà nước, Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam là:`,[
+        `Nhà nước liên bang.`,
+        `Nhà nước đơn nhất.`,
+        `Nhà nước liên minh.`,
+        `Nhà nước tự trị.`
+      ],1,`Điều 1 Hiến pháp 2013 khẳng định Việt Nam là một nước độc lập, có chủ quyền, thống nhất và toàn vẹn lãnh thổ; tổ chức theo hình thức cấu trúc nhà nước đơn nhất.`],
+      [7,0,`Chế độ chính trị của Nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam được thực hiện bằng phương pháp:`,[
+        `Phản dân chủ.`,
+        `Dân chủ xã hội chủ nghĩa.`,
+        `Độc tài chuyên chế.`,
+        `Quân chủ chuyên chế.`
+      ],1,`Nhà nước Việt Nam thực hiện chế độ chính trị dân chủ xã hội chủ nghĩa, bảo đảm và phát huy quyền làm chủ của Nhân dân.`],
+      [8,0,`Trong bộ máy nhà nước Cộng hòa xã hội chủ nghĩa Việt Nam, quyền lực nhà nước được tổ chức theo nguyên tắc nào?`,[
+        `Tam quyền phân lập tuyệt đối.`,
+        `Quyền lực nhà nước là thống nhất, có sự phân công, phối hợp, kiểm soát giữa các cơ quan nhà nước trong việc thực hiện các quyền lập pháp, hành pháp, tư pháp.`,
+        `Tập trung toàn bộ quyền lực vào Chính phủ.`,
+        `Phân quyền cát cứ theo từng địa phương.`
+      ],1,`Điều 2 khoản 3 Hiến pháp 2013 quy định quyền lực nhà nước là thống nhất, có sự phân công, phối hợp, kiểm soát giữa các cơ quan trong thực hiện quyền lập pháp, hành pháp, tư pháp.`],
+      [9,0,`Đặc điểm nào sau đây KHÔNG phải là đặc trưng cơ bản của pháp luật?`,[
+        `Tính quy phạm phổ biến.`,
+        `Tính xác định chặt chẽ về mặt hình thức.`,
+        `Tính được bảo đảm thực hiện bằng Nhà nước.`,
+        `Tính tự phát, hình thành hoàn toàn dựa trên thói quen tâm lý cá nhân.`
+      ],3,`Pháp luật do Nhà nước ban hành hoặc thừa nhận, mang tính quy phạm phổ biến, tính xác định chặt chẽ về hình thức và được bảo đảm bằng quyền lực nhà nước, không hình thành tự phát.`],
+      [10,0,`Ba hình thức pháp luật chủ yếu tồn tại trong lịch sử và hiện nay là:`,[
+        `Tập quán pháp, tiền lệ pháp và văn bản quy phạm pháp luật.`,
+        `Hiến pháp, luật và nghị định.`,
+        `Đạo đức, tôn giáo và pháp luật.`,
+        `Hương ước, điều lệ và nội quy.`
+      ],0,`Trong khoa học pháp lý, ba hình thức (nguồn) pháp luật cơ bản là tập quán pháp, tiền lệ pháp (án lệ) và văn bản quy phạm pháp luật.`],
+      [11,0,`Tiền lệ pháp (án lệ) là hình thức pháp luật được tạo thành từ việc:`,[
+        `Quốc hội ban hành đạo luật mới.`,
+        `Nhà nước thừa nhận các bản án, quyết định giải quyết vụ việc cụ thể của Tòa án hoặc cơ quan hành chính làm khuôn mẫu để giải quyết các vụ việc tương tự về sau.`,
+        `Cộng đồng dân cư tự thỏa thuận quy tắc ứng xử.`,
+        `Chính phủ ban hành nghị định hướng dẫn thi hành luật.`
+      ],1,`Tiền lệ pháp (án lệ) hình thành khi Nhà nước thừa nhận quyết định/bản án giải quyết vụ việc cụ thể làm chuẩn mực áp dụng cho các vụ việc tương tự sau này.`],
+      [12,0,`Tập quán pháp là hình thức pháp luật được tạo thành từ việc:`,[
+        `Nhà nước ban hành văn bản quy phạm pháp luật mới.`,
+        `Nhà nước thừa nhận một số tập quán lưu truyền trong xã hội và nâng lên thành quy tắc xử sự chung được Nhà nước bảo đảm thực hiện.`,
+        `Tòa án giải quyết một vụ việc cụ thể chưa có luật.`,
+        `Các bên tự thỏa thuận trong hợp đồng.`
+      ],1,`Tập quán pháp là những phong tục, tập quán tốt đẹp phù hợp được Nhà nước thừa nhận và nâng lên thành quy phạm pháp luật (ví dụ quy định áp dụng tập quán tại Điều 5 BLDS 2015).`],
+      [13,0,`Cơ cấu của một quy phạm pháp luật thông thường gồm ba bộ phận nào?`,[
+        `Mở đầu, nội dung, kết luận.`,
+        `Giả định, quy định, chế tài.`,
+        `Chủ thể, khách thể, nội dung.`,
+        `Điều, khoản, điểm.`
+      ],1,`Một quy phạm pháp luật đầy đủ gồm ba bộ phận cấu thành: Giả định (hoàn cảnh, chủ thể), Quy định (cách xử sự) và Chế tài (hậu quả pháp lý bất lợi nếu vi phạm).`],
+      [14,0,`Bộ phận nào của quy phạm pháp luật nêu lên hoàn cảnh, điều kiện có thể xảy ra trong thực tế cuộc sống mà khi gặp hoàn cảnh, điều kiện đó thì chủ thể phải xử sự theo quy định?`,[
+        `Giả định.`,
+        `Quy định.`,
+        `Chế tài.`,
+        `Mệnh lệnh.`
+      ],0,`Giả định xác định đối tượng, hoàn cảnh, điều kiện không gian và thời gian mà quy phạm pháp luật tác động.`],
+      [15,0,`Chế tài trong quy phạm pháp luật có vai trò gì?`,[
+        `Nêu lên hoàn cảnh, điều kiện áp dụng quy phạm.`,
+        `Nêu lên cách xử sự mà chủ thể được làm hoặc phải làm.`,
+        `Dự kiến những biện pháp tác động bất lợi mà Nhà nước sẽ áp dụng đối với chủ thể không thực hiện đúng quy định.`,
+        `Giải thích thuật ngữ chuyên môn trong văn bản.`
+      ],2,`Chế tài nêu lên biện pháp cưỡng chế hoặc hậu quả bất lợi (hình sự, hành chính, dân sự, kỷ luật) nhằm bảo đảm quy định được thực thi.`],
+      [16,0,`Căn cứ vào tính chất mệnh lệnh, quy phạm pháp luật được chia thành:`,[
+        `Quy phạm dứt khoát và quy phạm không dứt khoát (tùy nghi).`,
+        `Quy phạm nội dung và quy phạm hình thức.`,
+        `Quy phạm chung và quy phạm riêng.`,
+        `Quy phạm luật công và quy phạm luật tư.`
+      ],0,`Xét theo mức độ mệnh lệnh (tính dứt khoát của cách xử sự), quy phạm pháp luật chia thành quy phạm dứt khoát (chỉ một cách xử sự) và quy phạm không dứt khoát/tùy nghi (cho phép lựa chọn).`],
+      [17,0,`Hệ thống cấu trúc bên trong của hệ thống pháp luật bao gồm các yếu tố sắp xếp theo trật tự từ nhỏ đến lớn là:`,[
+        `Ngành luật → Chế định pháp luật → Quy phạm pháp luật.`,
+        `Quy phạm pháp luật → Chế định pháp luật → Ngành luật.`,
+        `Chế định pháp luật → Quy phạm pháp luật → Ngành luật.`,
+        `Văn bản luật → Văn bản dưới luật → Quy phạm pháp luật.`
+      ],1,`Quy phạm pháp luật là đơn vị nhỏ nhất; tập hợp các quy phạm cùng nhóm quan hệ tạo thành chế định pháp luật; tổng hợp các chế định điều chỉnh một lĩnh vực tạo thành ngành luật.`],
+      [18,0,`Theo Luật Ban hành văn bản quy phạm pháp luật (năm 2025), văn bản quy phạm pháp luật có hiệu lực pháp lý cao nhất trong hệ thống pháp luật Việt Nam là:`,[
+        `Bộ luật, Luật.`,
+        `Hiến pháp.`,
+        `Nghị quyết của Quốc hội.`,
+        `Pháp lệnh của Ủy ban Thường vụ Quốc hội.`
+      ],1,`Hiến pháp là đạo luật cơ bản, giữ vị trí cao nhất trong hệ thống văn bản quy phạm pháp luật Việt Nam; mọi văn bản khác phải phù hợp với Hiến pháp.`],
+      [19,0,`Văn bản quy phạm pháp luật nào sau đây thuộc thẩm quyền ban hành của Ủy ban Thường vụ Quốc hội?`,[
+        `Hiến pháp, Bộ luật, Luật.`,
+        `Pháp lệnh, Nghị quyết.`,
+        `Nghị định.`,
+        `Thông tư.`
+      ],1,`Theo Luật Ban hành VBQPPL, Ủy ban Thường vụ Quốc hội ban hành Pháp lệnh và Nghị quyết (ngoài ra còn có Nghị quyết liên tịch).`],
+      [20,0,`Trong trường hợp các văn bản quy phạm pháp luật có quy định khác nhau về cùng một vấn đề thì áp dụng văn bản nào?`,[
+        `Văn bản được ban hành sau cùng.`,
+        `Văn bản có hiệu lực pháp lý cao hơn.`,
+        `Văn bản của cơ quan chuyên môn.`,
+        `Văn bản có lợi hơn cho cơ quan quản lý.`
+      ],1,`Theo nguyên tắc áp dụng VBQPPL, khi các văn bản có quy định khác nhau về cùng một vấn đề thì áp dụng văn bản có hiệu lực pháp lý cao hơn.`],
+      [21,0,`Quan hệ pháp luật là quan hệ xã hội được điều chỉnh bởi:`,[
+        `Quy phạm đạo đức.`,
+        `Phong tục, tập quán.`,
+        `Quy phạm pháp luật.`,
+        `Điều lệ của các tổ chức xã hội.`
+      ],2,`Quan hệ pháp luật hình thành khi quan hệ xã hội chịu sự điều chỉnh của quy phạm pháp luật, làm phát sinh quyền và nghĩa vụ pháp lý cho các bên.`],
+      [22,0,`Cấu thành của một quan hệ pháp luật bao gồm:`,[
+        `Chủ thể, khách thể và nội dung (quyền và nghĩa vụ pháp lý).`,
+        `Giả định, quy định và chế tài.`,
+        `Mặt khách quan, mặt chủ quan, chủ thể và khách thể.`,
+        `Hành vi, hậu quả và mối quan hệ nhân quả.`
+      ],0,`Ba yếu tố cấu thành quan hệ pháp luật là Chủ thể (các bên tham gia), Khách thể (lợi ích hướng tới) và Nội dung (quyền và nghĩa vụ pháp lý).`],
+      [23,0,`Năng lực chủ thể của chủ thể quan hệ pháp luật bao gồm hai yếu tố nào?`,[
+        `Năng lực pháp luật và năng lực hành vi.`,
+        `Năng lực nhận thức và năng lực tài chính.`,
+        `Năng lực trách nhiệm hình sự và năng lực hành vi dân sự.`,
+        `Quyền chủ thể và nghĩa vụ pháp lý.`
+      ],0,`Năng lực chủ thể gồm năng lực pháp luật (khả năng có quyền, nghĩa vụ) và năng lực hành vi (khả năng tự mình thực hiện quyền, nghĩa vụ đó).`],
+      [24,0,`Năng lực pháp luật của cá nhân xuất hiện từ khi nào?`,[
+        `Khi cá nhân đủ 18 tuổi.`,
+        `Khi cá nhân sinh ra.`,
+        `Khi cá nhân đủ 15 tuổi.`,
+        `Khi cá nhân có khả năng nhận thức và điều khiển hành vi.`
+      ],1,`Theo Điều 16 Bộ luật Dân sự 2015, năng lực pháp luật dân sự của cá nhân có từ khi người đó sinh ra và chấm dứt khi người đó chết.`],
+      [25,0,`Sự kiện pháp lý bao gồm hai nhóm nào?`,[
+        `Hành vi pháp lý và sự biến pháp lý.`,
+        `Hành vi hợp pháp và hành vi bất hợp pháp.`,
+        `Sự kiện tự nhiên và sự kiện xã hội.`,
+        `Quyền chủ thể và nghĩa vụ pháp lý.`
+      ],0,`Căn cứ vào yếu tố ý chí của con người, sự kiện pháp lý được chia thành Hành vi pháp lý (có ý chí) và Sự biến pháp lý (khách quan ngoài ý chí).`],
+      [26,0,`Hiện tượng thiên tai (bão, lũ lụt) làm chấm dứt nghĩa vụ hợp đồng được xếp vào loại sự kiện pháp lý nào?`,[
+        `Hành vi pháp lý hợp pháp.`,
+        `Hành vi pháp lý bất hợp pháp.`,
+        `Sự biến pháp lý.`,
+        `Quy phạm pháp luật.`
+      ],2,`Thiên tai là hiện tượng tự nhiên xảy ra ngoài ý muốn chủ quan của con người nhưng làm thay đổi hoặc chấm dứt quan hệ pháp luật nên là sự biến pháp lý.`],
+      [27,0,`Có mấy hình thức thực hiện pháp luật cơ bản?`,[
+        `2 hình thức.`,
+        `3 hình thức.`,
+        `4 hình thức (Tuân thủ pháp luật, thi hành pháp luật, sử dụng pháp luật và áp dụng pháp luật).`,
+        `5 hình thức.`
+      ],2,`Thực hiện pháp luật có 4 hình thức: Tuân thủ pháp luật, Thi hành pháp luật, Sử dụng pháp luật và Áp dụng pháp luật.`],
+      [28,0,`Hình thức thực hiện pháp luật nào đòi hỏi chủ thể phải kiềm chế không thực hiện những hành vi mà pháp luật cấm?`,[
+        `Tuân thủ pháp luật.`,
+        `Thi hành pháp luật.`,
+        `Sử dụng pháp luật.`,
+        `Áp dụng pháp luật.`
+      ],0,`Tuân thủ pháp luật là xử sự thụ động, chủ thể kiềm chế không làm điều pháp luật cấm.`],
+      [29,0,`Hình thức thực hiện pháp luật nào chỉ do các cơ quan nhà nước, nhà chức trách có thẩm quyền hoặc tổ chức xã hội được Nhà nước trao quyền thực hiện?`,[
+        `Tuân thủ pháp luật.`,
+        `Thi hành pháp luật.`,
+        `Sử dụng pháp luật.`,
+        `Áp dụng pháp luật.`
+      ],3,`Áp dụng pháp luật là hoạt động mang tính quyền lực nhà nước, chỉ do cơ quan hoặc người có thẩm quyền thực hiện để giải quyết vụ việc cụ thể.`],
+      [30,0,`Dấu hiệu nào sau đây KHÔNG phải là dấu hiệu cơ bản của vi phạm pháp luật?`,[
+        `Là hành vi xác định của con người.`,
+        `Trái pháp luật, xâm hại các quan hệ xã hội được pháp luật bảo vệ.`,
+        `Có lỗi của chủ thể thực hiện hành vi.`,
+        `Chỉ cần có suy nghĩ, ý định phạm tội trong đầu dù chưa bộc lộ ra hành vi.`
+      ],3,`Pháp luật chỉ điều chỉnh hành vi biểu hiện ra thế giới khách quan; suy nghĩ trong đầu chưa bộc lộ thành hành vi không phải vi phạm pháp luật.`],
+      [31,0,`Yếu tố nào sau đây thuộc mặt chủ quan của vi phạm pháp luật?`,[
+        `Hành vi trái pháp luật.`,
+        `Hậu quả thiệt hại cho xã hội.`,
+        `Lỗi, động cơ, mục đích vi phạm.`,
+        `Thời gian, địa điểm thực hiện hành vi.`
+      ],2,`Mặt chủ quan phản ánh trạng thái tâm lý bên trong của chủ thể khi vi phạm, gồm: lỗi (cố ý/vô ý), động cơ và mục đích.`],
+      [32,0,`Lỗi cố ý trực tiếp là trường hợp chủ thể vi phạm pháp luật:`,[
+        `Nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả và mong muốn hậu quả đó xảy ra.`,
+        `Nhận thức rõ hành vi của mình là nguy hiểm, thấy trước hậu quả nhưng không mong muốn mà có ý thức để mặc cho hậu quả xảy ra.`,
+        `Thấy trước hậu quả nhưng tin rằng hậu quả sẽ không xảy ra.`,
+        `Không thấy trước hậu quả mặc dù phải thấy trước và có thể thấy trước.`
+      ],0,`Lỗi cố ý trực tiếp gồm nhận thức rõ tính nguy hiểm, thấy trước hậu quả tất yếu/có thể xảy ra và mong muốn hậu quả đó xảy ra (phương án B là cố ý gián tiếp).`],
+      [33,0,`Có mấy loại trách nhiệm pháp lý cơ bản trong hệ thống pháp luật Việt Nam?`,[
+        `2 loại (Hình sự và Dân sự).`,
+        `3 loại (Hình sự, Dân sự và Hành chính).`,
+        `4 loại (Hình sự, Dân sự, Hành chính và Kỷ luật).`,
+        `5 loại.`
+      ],2,`Tương ứng với 4 nhóm vi phạm phổ biến, có 4 loại trách nhiệm pháp lý cơ bản: trách nhiệm hình sự, dân sự, hành chính và kỷ luật.`],
+      [34,0,`Ý thức pháp luật bao gồm hai bộ phận cấu thành cơ bản nào?`,[
+        `Tư tưởng pháp luật và tâm lý pháp luật.`,
+        `Tri thức pháp luật và hành vi pháp luật.`,
+        `Đạo đức và pháp luật.`,
+        `Niềm tin và kỷ luật.`
+      ],0,`Cấu trúc ý thức pháp luật gồm hệ tư tưởng pháp luật (tri thức, học thuyết, quan điểm mang tính hệ thống) và tâm lý pháp luật (tình cảm, thái độ, thói quen).`],
+      [35,0,`Nguyên tắc pháp chế xã hội chủ nghĩa đòi hỏi:`,[
+        `Chỉ công dân phải tuân thủ pháp luật, còn cơ quan nhà nước có thể linh hoạt.`,
+        `Mọi cơ quan nhà nước, tổ chức kinh tế, tổ chức xã hội, đơn vị vũ trang nhân dân và mọi công dân đều phải nghiêm chỉnh chấp hành Hiến pháp và pháp luật.`,
+        `Tòa án được quyền xét xử theo cảm tính nếu chưa có quy định.`,
+        `Địa phương được đặt ra quy định riêng trái với văn bản của Trung ương.`
+      ],1,`Điều 8 Hiến pháp 2013 khẳng định Nhà nước được tổ chức và hoạt động theo Hiến pháp và pháp luật; mọi chủ thể đều bình đẳng và phải chấp hành nghiêm chỉnh pháp luật.`],
+
+      // PHẦN 2: LUẬT HIẾN PHÁP
+      [36,1,`Theo Hiến pháp 2013 (được sửa đổi, bổ sung năm 2025), cơ quan nào có quyền lập hiến và lập pháp?`,[
+        `Chính phủ.`,
+        `Quốc hội.`,
+        `Chủ tịch nước.`,
+        `Tòa án nhân dân tối cao.`
+      ],1,`Điều 69 Hiến pháp 2013 quy định Quốc hội là cơ quan đại biểu cao nhất của Nhân dân, cơ quan quyền lực nhà nước cao nhất, thực hiện quyền lập hiến và quyền lập pháp.`],
+      [37,1,`Độ tuổi tối thiểu để công dân Việt Nam có quyền bầu cử đại biểu Quốc hội là bao nhiêu?`,[
+        `Đủ 16 tuổi.`,
+        `Đủ 18 tuổi.`,
+        `Đủ 20 tuổi.`,
+        `Đủ 21 tuổi.`
+      ],1,`Điều 27 Hiến pháp 2013 quy định công dân đủ mười tám tuổi trở lên có quyền bầu cử (và đủ hai mươi mốt tuổi trở lên có quyền ứng cử).`],
+      [38,1,`Theo Hiến pháp 2013, ai là người đứng đầu Nhà nước, thay mặt nước Cộng hòa xã hội chủ nghĩa Việt Nam về đối nội và đối ngoại?`,[
+        `Thủ tướng Chính phủ.`,
+        `Chủ tịch Quốc hội.`,
+        `Chủ tịch nước.`,
+        `Tổng Bí thư.`
+      ],2,`Điều 86 Hiến pháp 2013 quy định Chủ tịch nước là người đứng đầu Nhà nước, thay mặt nước Cộng hòa XHCN Việt Nam về đối nội và đối ngoại.`],
+      [39,1,`Theo Hiến pháp 2013, Chính phủ là cơ quan gì?`,[
+        `Cơ quan quyền lực nhà nước cao nhất.`,
+        `Cơ quan hành chính nhà nước cao nhất.`,
+        `Cơ quan xét xử.`,
+        `Cơ quan kiểm sát.`
+      ],1,`Điều 94 Hiến pháp 2013 quy định Chính phủ là cơ quan hành chính nhà nước cao nhất của nước Cộng hòa XHCN Việt Nam, thực hiện quyền hành pháp, là cơ quan chấp hành của Quốc hội.`],
+      [40,1,`Quyền con người, quyền công dân chỉ có thể bị hạn chế theo quy định của:`,[
+        `Nghị định.`,
+        `Luật.`,
+        `Thông tư.`,
+        `Lệnh.`
+      ],1,`Điều 14 khoản 2 Hiến pháp 2013 quy định quyền con người, quyền công dân chỉ có thể bị hạn chế theo quy định của luật trong trường hợp cần thiết vì lý do quốc phòng, an ninh, trật tự, an toàn xã hội, đạo đức, sức khỏe cộng đồng.`],
+      [41,1,`Theo Hiến pháp 2013, mọi người có quyền tự do kinh doanh trong những ngành nghề mà pháp luật:`,[
+        `Cho phép.`,
+        `Không cấm.`,
+        `Khuyến khích.`,
+        `Quy định cụ thể.`
+      ],1,`Điều 33 Hiến pháp 2013 ghi nhận mọi người có quyền tự do kinh doanh trong những ngành nghề mà pháp luật không cấm.`],
+      [42,1,`Quốc hội họp thường kỳ mỗi năm mấy kỳ?`,[
+        `Một kỳ.`,
+        `Hai kỳ.`,
+        `Ba kỳ.`,
+        `Bất thường khi cần thiết.`
+      ],1,`Điều 83 khoản 2 Hiến pháp 2013 quy định Quốc hội họp mỗi năm hai kỳ (ngoài ra có thể họp bất thường khi có yêu cầu).`],
+      [43,1,`Ai có thẩm quyền công bố Hiến pháp, luật, pháp lệnh?`,[
+        `Chủ tịch Quốc hội.`,
+        `Thủ tướng Chính phủ.`,
+        `Chủ tịch nước.`,
+        `Chánh án Tòa án nhân dân tối cao.`
+      ],2,`Điều 88 khoản 1 Hiến pháp 2013 quy định Chủ tịch nước có nhiệm vụ, quyền hạn công bố Hiến pháp, luật, pháp lệnh.`],
+      [44,1,`Tòa án nhân dân xét xử theo nguyên tắc nào?`,[
+        `Kịp thời, công bằng.`,
+        `Tập thể và quyết định theo đa số.`,
+        `Công khai, trừ trường hợp đặc biệt.`,
+        `Cả B và C.`
+      ],3,`Điều 103 Hiến pháp 2013 quy định Tòa án nhân dân xét xử công khai (trừ trường hợp đặc biệt theo luật) và xét xử tập thể, quyết định theo đa số (trừ trường hợp xét xử theo thủ tục rút gọn).`],
+      [45,1,`Nhiệm kỳ của Quốc hội là:`,[
+        `4 năm.`,
+        `5 năm.`,
+        `6 năm.`,
+        `Phụ thuộc vào từng khóa.`
+      ],1,`Điều 71 khoản 1 Hiến pháp 2013 quy định nhiệm kỳ của mỗi khóa Quốc hội là năm năm.`],
+      [46,1,`Theo Hiến pháp 2013, ai là Tổng tư lệnh lực lượng vũ trang nhân dân?`,[
+        `Thủ tướng Chính phủ.`,
+        `Bộ trưởng Bộ Quốc phòng.`,
+        `Chủ tịch nước.`,
+        `Tổng Bí thư.`
+      ],2,`Điều 88 khoản 5 Hiến pháp 2013 quy định Chủ tịch nước thống lĩnh lực lượng vũ trang nhân dân, giữ chức Chủ tịch Hội đồng quốc phòng và an ninh.`],
+      [47,1,`Quyền ứng cử của công dân được thực hiện khi họ đáp ứng đủ các tiêu chuẩn, điều kiện do ai quy định?`,[
+        `Ủy ban bầu cử.`,
+        `Pháp luật.`,
+        `Chính phủ.`,
+        `Mặt trận Tổ quốc Việt Nam.`
+      ],1,`Điều 27 Hiến pháp 2013 quy định việc thực hiện quyền bầu cử, ứng cử do luật định (theo pháp luật).`],
+      [48,1,`Cơ quan nào có quyền giám sát tối cao đối với toàn bộ hoạt động của Nhà nước?`,[
+        `Chính phủ.`,
+        `Tòa án nhân dân tối cao.`,
+        `Viện kiểm sát nhân dân tối cao.`,
+        `Quốc hội.`
+      ],3,`Điều 69 và Điều 70 Hiến pháp 2013 quy định Quốc hội thực hiện quyền giám sát tối cao đối với hoạt động của Nhà nước.`],
+      [49,1,`Theo Hiến pháp 2013, "Nước Cộng hòa xã hội chủ nghĩa Việt Nam do ..... làm chủ". Điền vào chỗ trống.`,[
+        `Đảng Cộng sản Việt Nam.`,
+        `Nhà nước.`,
+        `Nhân dân.`,
+        `Giai cấp công nhân.`
+      ],2,`Điều 2 khoản 2 Hiến pháp 2013 nguyên văn: "Nước Cộng hòa xã hội chủ nghĩa Việt Nam do Nhân dân làm chủ; tất cả quyền lực nhà nước thuộc về Nhân dân...".`],
+      [50,1,`Ủy ban Thường vụ Quốc hội là:`,[
+        `Cơ quan chấp hành của Quốc hội.`,
+        `Cơ quan thường trực của Quốc hội.`,
+        `Cơ quan chuyên môn của Quốc hội.`,
+        `Một phiên họp của Quốc hội.`
+      ],1,`Điều 73 khoản 1 Hiến pháp 2013 quy định Ủy ban Thường vụ Quốc hội là cơ quan thường trực của Quốc hội.`],
+      [51,1,`Tòa án nhân dân và Viện kiểm sát nhân dân được tổ chức và hoạt động theo nguyên tắc:`,[
+        `Lãnh đạo tập thể, cá nhân phụ trách.`,
+        `Tập trung dân chủ.`,
+        `Độc lập và chỉ tuân theo pháp luật (đối với Tòa án).`,
+        `Cả B và C.`
+      ],3,`Các cơ quan tư pháp tuân theo nguyên tắc tổ chức tập trung dân chủ (đặc biệt trong Viện kiểm sát) và nguyên tắc Thẩm phán, Hội thẩm xét xử độc lập và chỉ tuân theo pháp luật (Điều 103 Hiến pháp 2013).`],
+      [52,1,`Mọi công dân đều bình đẳng trước pháp luật có nghĩa là:`,[
+        `Mọi người đều có quyền và nghĩa vụ như nhau.`,
+        `Mọi người đều được hưởng các phúc lợi như nhau.`,
+        `Mọi người không bị phân biệt đối xử trong đời sống chính trị, dân sự, kinh tế, văn hóa, xã hội.`,
+        `Mọi người đều phải chịu mức hình phạt như nhau cho cùng một tội.`
+      ],2,`Điều 16 Hiến pháp 2013 quy định mọi người đều bình đẳng trước pháp luật, không ai bị phân biệt đối xử trong đời sống chính trị, dân sự, kinh tế, văn hóa, xã hội.`],
+      [53,1,`"Bảo vệ Tổ quốc Việt Nam xã hội chủ nghĩa là sự nghiệp của toàn dân". Đây là:`,[
+        `Quyền của công dân.`,
+        `Nghĩa vụ của công dân.`,
+        `Cả quyền và nghĩa vụ thiêng liêng.`,
+        `Trách nhiệm của quân đội.`
+      ],2,`Điều 45 khoản 1 Hiến pháp 2013 quy định: "Bảo vệ Tổ quốc là nghĩa vụ thiêng liêng và quyền cao quý của công dân."`],
+      [54,1,`Thủ tướng Chính phủ do cơ quan nào bầu?`,[
+        `Chính phủ.`,
+        `Quốc hội.`,
+        `Ban chấp hành Trung ương Đảng.`,
+        `Ủy ban thường vụ Quốc hội.`
+      ],1,`Điều 70 và Điều 98 Hiến pháp 2013 quy định Quốc hội bầu Thủ tướng Chính phủ trong số đại biểu Quốc hội theo đề nghị của Chủ tịch nước.`],
+      [55,1,`Hội đồng nhân dân là cơ quan:`,[
+        `Hành chính nhà nước ở địa phương.`,
+        `Quyền lực nhà nước ở địa phương.`,
+        `Xét xử ở địa phương.`,
+        `Chuyên môn của UBND.`
+      ],1,`Điều 113 Hiến pháp 2013 quy định Hội đồng nhân dân là cơ quan quyền lực nhà nước ở địa phương, đại diện cho ý chí, nguyện vọng và quyền làm chủ của Nhân dân.`],
+      [56,1,`Theo Hiến pháp sửa đổi, bổ sung năm 2025, đơn vị hành chính Việt Nam được tổ chức thành mấy cấp?`,[
+        `3 cấp (tỉnh, huyện, xã).`,
+        `2 cấp (cấp tỉnh và cấp xã/phường/đặc khu).`,
+        `4 cấp.`,
+        `Chỉ có cấp tỉnh.`
+      ],1,`Theo Nghị quyết sửa đổi, bổ sung một số điều của Hiến pháp 2013 năm 2025 và Luật Tổ chức chính quyền địa phương 2025, mô hình chính quyền địa phương bỏ cấp huyện, tổ chức 2 cấp (cấp tỉnh và cấp xã/phường/đặc khu).`],
+      [57,1,`Cơ quan nào có chức năng thực hành quyền công tố và kiểm sát hoạt động tư pháp?`,[
+        `Tòa án nhân dân.`,
+        `Chính phủ.`,
+        `Viện kiểm sát nhân dân.`,
+        `Thanh tra Chính phủ.`
+      ],2,`Điều 107 khoản 1 Hiến pháp 2013 quy định Viện kiểm sát nhân dân thực hành quyền công tố, kiểm sát hoạt động tư pháp.`],
+
+      // PHẦN 3: LUẬT HÀNH CHÍNH
+      [58,2,`Quyết định hành chính là:`,[
+        `Văn bản quy phạm pháp luật do cơ quan hành chính ban hành.`,
+        `Văn bản áp dụng pháp luật do cơ quan, người có thẩm quyền trong cơ quan hành chính nhà nước ban hành để giải quyết vụ việc cụ thể.`,
+        `Bản án của Tòa án hành chính.`,
+        `Kết luận của cơ quan thanh tra.`
+      ],1,`Theo Luật Tố tụng hành chính 2015, quyết định hành chính là văn bản do cơ quan hành chính hoặc người có thẩm quyền ban hành để quyết định về một vấn đề cụ thể trong hoạt động quản lý hành chính.`],
+      [59,2,`Vi phạm hành chính là:`,[
+        `Hành vi có lỗi do cá nhân, tổ chức thực hiện, vi phạm quy định của pháp luật về quản lý nhà nước.`,
+        `Hành vi nguy hiểm cho xã hội được quy định trong Bộ luật Hình sự.`,
+        `Hành vi vi phạm hợp đồng.`,
+        `Hành vi vi phạm kỷ luật.`
+      ],0,`Điều 2 khoản 1 Luật Xử lý vi phạm hành chính 2012 (sửa đổi) định nghĩa vi phạm hành chính là hành vi có lỗi, vi phạm quy định pháp luật về quản lý nhà nước mà không phải là tội phạm và theo quy định phải bị xử phạt VPHC.`],
+      [60,2,`Khiếu nại là việc công dân, cơ quan, tổ chức đề nghị cơ quan, người có thẩm quyền xem xét lại:`,[
+        `Quyết định hành chính, hành vi hành chính.`,
+        `Bản án của Tòa án.`,
+        `Quy định của pháp luật.`,
+        `Hành vi của người khác.`
+      ],0,`Theo Điều 2 Luật Khiếu nại 2011, khiếu nại là việc đề nghị xem xét lại quyết định hành chính, hành vi hành chính của cơ quan/người có thẩm quyền khi có căn cứ cho rằng quyết định/hành vi đó trái pháp luật, xâm phạm quyền, lợi ích hợp pháp của mình.`],
+      [61,2,`Hình thức xử phạt vi phạm hành chính nào sau đây là hình thức xử phạt chính?`,[
+        `Tước quyền sử dụng giấy phép.`,
+        `Tịch thu tang vật, phương tiện.`,
+        `Phạt tiền.`,
+        `Buộc khôi phục lại tình trạng ban đầu.`
+      ],2,`Theo Điều 21 Luật Xử lý vi phạm hành chính, Cảnh cáo và Phạt tiền chỉ được quy định và áp dụng là hình thức xử phạt chính (D là biện pháp khắc phục hậu quả; A và B có thể là chính hoặc bổ sung).`],
+      [62,2,`Độ tuổi tối thiểu bị xử phạt vi phạm hành chính là:`,[
+        `Đủ 12 tuổi.`,
+        `Đủ 14 tuổi.`,
+        `Đủ 16 tuổi.`,
+        `Đủ 18 tuổi.`
+      ],1,`Điều 5 Luật Xử lý vi phạm hành chính quy định người từ đủ 14 tuổi đến dưới 16 tuổi bị xử phạt VPHC về hành vi cố ý; người từ đủ 16 tuổi trở lên bị xử phạt về mọi VPHC.`],
+      [63,2,`Người có thẩm quyền xử phạt vi phạm hành chính thông thường là:`,[
+        `Chủ tịch UBND các cấp.`,
+        `Cảnh sát giao thông, Thanh tra viên đang thi hành công vụ.`,
+        `Chiến sĩ công an nhân dân.`,
+        `Tất cả các đối tượng trên tùy theo mức độ vi phạm.`
+      ],3,`Theo Chương II Phần thứ hai Luật Xử lý vi phạm hành chính, Chủ tịch UBND, chiến sĩ công an đang thi hành công vụ, thanh tra viên... đều có thẩm quyền xử phạt theo hạn mức tương ứng.`],
+      [64,2,`Thời hiệu xử lý vi phạm hành chính thông thường là:`,[
+        `01 năm.`,
+        `02 năm.`,
+        `05 năm.`,
+        `06 tháng.`
+      ],0,`Điều 6 Luật Xử lý vi phạm hành chính quy định thời hiệu xử phạt VPHC thông thường là 01 năm (một số lĩnh vực đặc thù như thuế, xây dựng, SHTT, đất đai là 02 năm).`],
+      [65,2,`Trong xử phạt vi phạm hành chính, mức phạt tiền đối với tổ chức gấp bao nhiêu lần mức phạt tiền đối với cá nhân?`,[
+        `Bằng mức của cá nhân.`,
+        `Gấp 02 lần.`,
+        `Gấp 03 lần.`,
+        `Gấp 05 lần.`
+      ],1,`Điều 23 khoản 1 Luật Xử lý vi phạm hành chính quy định đối với cùng một hành vi vi phạm hành chính thì mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân.`],
+      [66,2,`Biện pháp "Buộc khôi phục lại tình trạng ban đầu" trong xử lý vi phạm hành chính thuộc nhóm nào?`,[
+        `Hình thức xử phạt chính.`,
+        `Hình thức xử phạt bổ sung.`,
+        `Biện pháp khắc phục hậu quả.`,
+        `Biện pháp ngăn chặn.`
+      ],2,`Theo Điều 28 Luật Xử lý vi phạm hành chính, buộc khôi phục lại tình trạng ban đầu là một trong các biện pháp khắc phục hậu quả.`],
+
+      // PHẦN 4: LUẬT HÌNH SỰ & TỐ TỤNG HÌNH SỰ
+      [67,3,`Tội phạm là hành vi nguy hiểm cho xã hội được quy định trong:`,[
+        `Bộ luật Dân sự.`,
+        `Bộ luật Hình sự.`,
+        `Luật Xử lý vi phạm hành chính.`,
+        `Luật Khiếu nại.`
+      ],1,`Điều 8 khoản 1 Bộ luật Hình sự 2015 quy định tội phạm là hành vi nguy hiểm cho xã hội được quy định trong Bộ luật Hình sự.`],
+      [68,3,`Người từ đủ bao nhiêu tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm?`,[
+        `14 tuổi.`,
+        `16 tuổi.`,
+        `18 tuổi.`,
+        `20 tuổi.`
+      ],1,`Điều 12 khoản 1 BLHS 2015 quy định người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật này có quy định khác.`],
+      [69,3,`Hình phạt nào sau đây không phải là hình phạt chính?`,[
+        `Cảnh cáo.`,
+        `Phạt tiền.`,
+        `Tù có thời hạn.`,
+        `Quản chế.`
+      ],3,`Theo Điều 32 BLHS 2015, Quản chế là hình phạt bổ sung đối với người phạm tội (trong khi Cảnh cáo, Phạt tiền, Tù có thời hạn là hình phạt chính).`],
+      [70,3,`Phòng vệ chính đáng là:`,[
+        `Hành vi gây thiệt hại cho người khác.`,
+        `Hành vi chống trả một cách cần thiết người đang có hành vi xâm phạm lợi ích của Nhà nước, của tổ chức, của mình hoặc của người khác.`,
+        `Hành vi gây thiệt hại để tránh một nguy cơ đang thực tế đe dọa.`,
+        `Hành vi tự ý nửa chừng chấm dứt việc phạm tội.`
+      ],1,`Điều 22 khoản 1 BLHS 2015 định nghĩa phòng vệ chính đáng là hành vi của người vì bảo vệ quyền hoặc lợi ích chính đáng mà chống trả lại một cách cần thiết người đang có hành vi xâm phạm.`],
+      [71,3,`Đồng phạm là trường hợp:`,[
+        `Một người thực hiện tội phạm.`,
+        `Có từ hai người trở lên cố ý cùng thực hiện một tội phạm.`,
+        `Nhiều người vô ý phạm tội.`,
+        `Một người giúp sức cho người khác phạm tội.`
+      ],1,`Điều 17 khoản 1 BLHS 2015 quy định đồng phạm là trường hợp có hai người trở lên cố ý cùng thực hiện một tội phạm.`],
+      [72,3,`Tình trạng không có năng lực trách nhiệm hình sự là tình trạng một người thực hiện hành vi nguy hiểm cho xã hội trong khi:`,[
+        `Đang bị say rượu.`,
+        `Đang mắc một bệnh làm mất khả năng nhận thức hoặc khả năng điều khiển hành vi.`,
+        `Dưới 16 tuổi.`,
+        `Bị người khác ép buộc.`
+      ],1,`Điều 21 BLHS 2015 quy định người thực hiện hành vi nguy hiểm cho xã hội trong khi đang mắc bệnh tâm thần hoặc bệnh khác làm mất khả năng nhận thức hoặc điều khiển hành vi thì không phải chịu TNHS.`],
+      [73,3,`Mục đích của hình phạt không bao gồm:`,[
+        `Trừng trị người phạm tội.`,
+        `Giáo dục, cải tạo người phạm tội.`,
+        `Trả thù người phạm tội.`,
+        `Răn đe, phòng ngừa tội phạm.`
+      ],2,`Điều 31 BLHS 2015 nêu mục đích hình phạt là trừng trị, giáo dục người phạm tội nâng cao ý thức tuân theo pháp luật và phòng ngừa chung, không mang mục đích trả thù.`],
+      [74,3,`Che giấu tội phạm là hành vi:`,[
+        `Hứa hẹn trước với người phạm tội sẽ che giấu.`,
+        `Không hứa hẹn trước nhưng sau khi tội phạm được thực hiện đã che giấu người phạm tội, dấu vết, tang vật của tội phạm.`,
+        `Biết tội phạm đang được chuẩn bị, đang được thực hiện hoặc đã được thực hiện mà không tố giác.`,
+        `Xúi giục người khác phạm tội.`
+      ],1,`Điều 18 BLHS 2015 phân biệt che giấu tội phạm là hành vi không hứa hẹn trước nhưng sau khi biết tội phạm được thực hiện đã che giấu người phạm tội, dấu vết, tang vật hoặc cản trở điều tra.`],
+      [75,3,`Tuổi chịu trách nhiệm hình sự được tính:`,[
+        `Theo ngày, tháng, năm sinh dương lịch.`,
+        `Theo ngày, tháng, năm sinh âm lịch.`,
+        `Tính theo năm hành chính.`,
+        `Tùy theo từng loại tội phạm.`
+      ],0,`Theo quy định pháp luật hình sự và tố tụng hình sự Việt Nam, tuổi của người phạm tội được xác định chính xác theo ngày, tháng, năm sinh dương lịch.`],
+      [76,3,`Tội phạm hoàn thành khi nào?`,[
+        `Khi người phạm tội bắt đầu thực hiện hành vi phạm tội.`,
+        `Khi hành vi phạm tội đã thỏa mãn hết các dấu hiệu trong cấu thành tội phạm.`,
+        `Khi hậu quả vật chất của tội phạm xảy ra.`,
+        `Khi người phạm tội tự ý nửa chừng chấm dứt việc phạm tội.`
+      ],1,`Tội phạm hoàn thành là giai đoạn hành vi của người phạm tội đã thỏa mãn đầy đủ mọi dấu hiệu được mô tả trong cấu thành tội phạm của điều luật tương ứng.`],
+      [77,3,`Không tố giác tội phạm có phải là hành vi phạm tội không?`,[
+        `Không, đó là quyền của công dân.`,
+        `Có, trong những trường hợp do Bộ luật Hình sự quy định.`,
+        `Luôn luôn là tội phạm đối với mọi hành vi vi phạm pháp luật.`,
+        `Chỉ là vi phạm đạo đức.`
+      ],1,`Theo Điều 19 và Điều 390 BLHS 2015, người nào biết rõ tội phạm đang được chuẩn bị, đang hoặc đã thực hiện mà không tố giác thì phải chịu TNHS đối với các tội quy định tại Điều 389 BLHS.`],
+      [78,3,`Chuẩn bị phạm tội là:`,[
+        `Tìm kiếm, sửa soạn công cụ, phương tiện phạm tội.`,
+        `Thành lập, tham gia nhóm tội phạm.`,
+        `Các hành vi tạo ra những điều kiện cần thiết cho việc thực hiện tội phạm.`,
+        `Cả A, B và C.`
+      ],3,`Điều 14 khoản 1 BLHS 2015 quy định chuẩn bị phạm tội gồm tìm kiếm, sửa soạn công cụ, phương tiện, tạo điều kiện khác hoặc thành lập, tham gia nhóm tội phạm (trừ trường hợp thành lập/tham gia nhóm là tội độc lập).`],
+      [79,3,`Loại tội phạm nào có tính nguy hiểm cho xã hội cao nhất?`,[
+        `Tội phạm ít nghiêm trọng.`,
+        `Tội phạm nghiêm trọng.`,
+        `Tội phạm rất nghiêm trọng.`,
+        `Tội phạm đặc biệt nghiêm trọng.`
+      ],3,`Điều 9 BLHS 2015 phân thành 4 loại tội phạm theo mức độ tăng dần; cao nhất là tội phạm đặc biệt nghiêm trọng (mức cao nhất của khung hình phạt trên 15 năm tù đến 20 năm tù, chung thân hoặc tử hình).`],
+      [80,3,`Tình thế cấp thiết là tình thế của người vì muốn tránh một nguy cơ đang thực tế đe dọa lợi ích của Nhà nước, của tổ chức, quyền, lợi ích chính đáng của mình hoặc của người khác mà không còn cách nào khác là:`,[
+        `Chống trả lại một cách cần thiết người đang xâm phạm.`,
+        `Gây một thiệt hại nhỏ hơn thiệt hại cần ngăn ngừa.`,
+        `Tự ý nửa chừng chấm dứt việc phạm tội.`,
+        `Chấp nhận rủi ro trong kinh doanh.`
+      ],1,`Điều 23 BLHS 2015 quy định tình thế cấp thiết phải thỏa mãn điều kiện không còn cách nào khác và thiệt hại gây ra phải nhỏ hơn thiệt hại cần ngăn ngừa.`],
+      [81,3,`Một người thực hiện nhiều hành vi phạm tội, chưa bị xét xử lần nào thì Tòa án xét xử theo nguyên tắc nào?`,[
+        `Tổng hợp hình phạt.`,
+        `Xét xử từng tội và quyết định hình phạt cho từng tội, sau đó tổng hợp hình phạt.`,
+        `Chỉ xét xử tội nặng nhất.`,
+        `Miễn hình phạt cho các tội nhẹ hơn.`
+      ],1,`Theo Điều 55 BLHS 2015, khi xét xử cùng một lần một người phạm nhiều tội, Tòa án quyết định hình phạt đối với từng tội rồi tổng hợp hình phạt theo quy định.`],
+      [82,3,`Miễn trách nhiệm hình sự có nghĩa là:`,[
+        `Không bị coi là có tội.`,
+        `Có tội nhưng được miễn hình phạt.`,
+        `Có tội nhưng được miễn không phải chịu trách nhiệm hình sự theo quy định của luật.`,
+        `Không bao giờ bị điều tra.`
+      ],2,`Miễn TNHS (Điều 29 BLHS 2015) áp dụng khi hành vi đã cấu thành tội phạm nhưng vì lý do luật định (thay đổi chính sách, lập công, hòa giải...) mà người phạm tội được miễn gánh chịu hậu quả TNHS.`],
+      [83,3,`Tự ý nửa chừng chấm dứt việc phạm tội được miễn trách nhiệm hình sự về:`,[
+        `Tội định phạm.`,
+        `Mọi tội phạm.`,
+        `Tội đã thực hiện khi hành vi thực tế đã đủ yếu tố cấu thành một tội phạm khác.`,
+        `Mọi hành vi gây thiệt hại trước đó.`
+      ],0,`Điều 16 BLHS 2015 quy định người tự ý nửa chừng chấm dứt việc phạm tội được miễn TNHS về tội định phạm (nhưng nếu hành vi đã thực hiện đủ yếu tố cấu thành tội khác thì vẫn chịu TNHS về tội khác đó).`],
+      [84,3,`Người thực hành trong vụ án đồng phạm là người:`,[
+        `Khởi xướng, chủ mưu, cầm đầu.`,
+        `Tạo điều kiện tinh thần hoặc vật chất cho việc thực hiện tội phạm.`,
+        `Trực tiếp thực hiện tội phạm.`,
+        `Hứa hẹn che giấu người phạm tội.`
+      ],2,`Điều 17 khoản 3 BLHS 2015 quy định người thực hành là người trực tiếp thực hiện tội phạm (A là người tổ chức, B và D là người giúp sức).`],
+      [85,3,`Lỗi vô ý vì quá tự tin là trường hợp người phạm tội:`,[
+        `Không thấy trước hành vi của mình có thể gây ra hậu quả nguy hại.`,
+        `Thấy trước hành vi của mình có thể gây ra hậu quả nguy hại, nhưng cho rằng hậu quả đó sẽ không xảy ra hoặc có thể ngăn ngừa được.`,
+        `Nhận thức rõ hành vi của mình là nguy hiểm nhưng vẫn thực hiện.`,
+        `Mong muốn hậu quả xảy ra.`
+      ],1,`Điều 11 khoản 1 BLHS 2015 định nghĩa lỗi vô ý vì quá tự tin là thấy trước khả năng gây hậu quả nhưng tin chắc hậu quả không xảy ra hoặc có thể ngăn ngừa được.`],
+      [86,3,`Hình phạt tử hình không áp dụng đối với:`,[
+        `Người dưới 18 tuổi khi phạm tội.`,
+        `Phụ nữ có thai, phụ nữ đang nuôi con dưới 36 tháng tuổi.`,
+        `Người đủ 75 tuổi trở lên khi phạm tội hoặc khi xét xử.`,
+        `Cả A, B và C.`
+      ],3,`Điều 40 khoản 2 BLHS 2015 quy định không áp dụng hình phạt tử hình đối với cả ba nhóm đối tượng nêu trên.`],
+      [87,3,`Thời hiệu truy cứu trách nhiệm hình sự là:`,[
+        `Thời hạn do Bộ luật Hình sự quy định mà khi hết thời hạn đó thì người phạm tội không bị truy cứu trách nhiệm hình sự.`,
+        `Thời hạn để người phạm tội kháng cáo.`,
+        `Thời hạn chấp hành hình phạt.`,
+        `Thời hạn để Tòa án đưa vụ án ra xét xử.`
+      ],0,`Điều 27 khoản 1 BLHS 2015 quy định thời hiệu truy cứu TNHS là thời hạn (5, 10, 15 hoặc 20 năm tùy loại tội) mà khi hết thời hạn đó người phạm tội không bị truy cứu TNHS.`],
+      [88,3,`Hành vi nào sau đây là phạm tội chưa đạt?`,[
+        `A chuẩn bị dao để đi giết B.`,
+        `A đâm B nhưng B không chết do nguyên nhân ngoài ý muốn của A.`,
+        `A đang đi thì tự nguyện từ bỏ ý định giết B.`,
+        `A che giấu cho B sau khi B phạm tội.`
+      ],1,`Điều 15 BLHS 2015 quy định phạm tội chưa đạt là cố ý thực hiện tội phạm nhưng không thực hiện được đến cùng vì những nguyên nhân ngoài ý muốn của người phạm tội.`],
+      [89,3,`Các giai đoạn thực hiện tội phạm cố ý bao gồm:`,[
+        `Chuẩn bị phạm tội, phạm tội chưa đạt, tội phạm hoàn thành.`,
+        `Lên kế hoạch, thực hiện, che giấu.`,
+        `Cố ý trực tiếp, cố ý gián tiếp.`,
+        `Đồng phạm, phạm tội một mình.`
+      ],0,`Tội phạm thực hiện với lỗi cố ý trực tiếp có thể trải qua 3 giai đoạn: Chuẩn bị phạm tội (Điều 14), Phạm tội chưa đạt (Điều 15) và Tội phạm hoàn thành.`],
+      [90,3,`Phạt tiền là hình phạt được áp dụng với:`,[
+        `Chỉ pháp nhân thương mại.`,
+        `Chỉ cá nhân.`,
+        `Cả cá nhân và pháp nhân thương mại phạm tội.`,
+        `Mọi tổ chức.`
+      ],2,`Theo Điều 32 và Điều 33 BLHS 2015, phạt tiền vừa là hình phạt áp dụng cho cá nhân (chính hoặc bổ sung), vừa là hình phạt áp dụng cho pháp nhân thương mại phạm tội.`],
+      [91,3,`Cơ quan nào có thẩm quyền khởi tố vụ án hình sự?`,[
+        `Chỉ có Cơ quan điều tra.`,
+        `Chỉ có Viện kiểm sát.`,
+        `Cơ quan điều tra, Viện kiểm sát và một số cơ quan khác được giao nhiệm vụ tiến hành một số hoạt động điều tra.`,
+        `Chỉ có Tòa án.`
+      ],2,`Điều 153 BLTTHS 2015 quy định thẩm quyền khởi tố vụ án hình sự thuộc về Cơ quan điều tra, Cơ quan được giao nhiệm vụ tiến hành một số hoạt động điều tra, Viện kiểm sát (và Hội đồng xét xử trong trường hợp nhất định).`],
+      [92,3,`Nguyên tắc "không ai bị coi là có tội khi chưa có bản án kết tội của Tòa án đã có hiệu lực pháp luật" là:`,[
+        `Nguyên tắc pháp chế.`,
+        `Nguyên tắc suy đoán vô tội.`,
+        `Nguyên tắc bình đẳng trước pháp luật.`,
+        `Nguyên tắc xét xử công khai.`
+      ],1,`Điều 13 Bộ luật Tố tụng hình sự 2015 quy định nguyên tắc Suy đoán vô tội: người bị buộc tội được coi là không có tội cho đến khi được chứng minh theo trình tự luật định và có bản án kết tội có hiệu lực pháp luật.`],
+      [93,3,`Ai có quyền bào chữa cho người bị buộc tội?`,[
+        `Chỉ có Luật sư.`,
+        `Người bị buộc tội tự bào chữa.`,
+        `Người đại diện của người bị buộc tội.`,
+        `Tất cả các phương án trên (cùng bào chữa viên nhân dân theo luật định).`
+      ],3,`Điều 72 khoản 2 BLTTHS 2015 quy định người bào chữa gồm: Luật sư, Người đại diện của người bị buộc tội, Bào chữa viên nhân dân, Trợ giúp viên pháp lý; đồng thời người bị buộc tội có quyền tự bào chữa.`],
+      [94,3,`Biện pháp ngăn chặn nào nghiêm khắc nhất?`,[
+        `Giữ người trong trường hợp khẩn cấp.`,
+        `Bắt người bị giữ trong trường hợp khẩn cấp.`,
+        `Tạm giam.`,
+        `Cấm đi khỏi nơi cư trú.`
+      ],2,`Trong hệ thống các biện pháp ngăn chặn (Điều 109 BLTTHS 2015), Tạm giam là biện pháp nghiêm khắc nhất vì tước quyền tự do thân thể trong thời gian dài của giai đoạn điều tra, truy tố, xét xử.`],
+      [95,3,`Hội đồng xét xử sơ thẩm vụ án hình sự gồm:`,[
+        `Một Thẩm phán và hai Hội thẩm nhân dân.`,
+        `Hai Thẩm phán và một Hội thẩm nhân dân.`,
+        `Ba Thẩm phán.`,
+        `Tùy từng vụ án, có thể là một Thẩm phán và hai Hội thẩm hoặc hai Thẩm phán và ba Hội thẩm.`
+      ],3,`Điều 254 BLTTHS 2015 quy định HĐXX sơ thẩm gồm 1 Thẩm phán và 2 Hội thẩm; đối với vụ án có tính chất nghiêm trọng, phức tạp hoặc bị cáo bị truy tố về tội có khung hình phạt tù chung thân, tử hình thì gồm 2 Thẩm phán và 3 Hội thẩm.`],
+      [96,3,`Thời hạn điều tra vụ án hình sự đối với tội ít nghiêm trọng không quá:`,[
+        `01 tháng.`,
+        `02 tháng.`,
+        `03 tháng.`,
+        `04 tháng.`
+      ],1,`Điều 172 khoản 1 BLTTHS 2015 quy định thời hạn điều tra không quá 02 tháng đối với tội phạm ít nghiêm trọng (03 tháng với tội nghiêm trọng, 04 tháng với tội rất nghiêm trọng và đặc biệt nghiêm trọng).`],
+      [97,3,`Nhiệm vụ của Luật Tố tụng hình sự là:`,[
+        `Phát hiện chính xác, nhanh chóng và xử lý công minh mọi hành vi phạm tội.`,
+        `Bảo vệ quyền con người, quyền công dân.`,
+        `Giáo dục mọi người ý thức tuân theo pháp luật.`,
+        `Cả A, B và C.`
+      ],3,`Điều 2 BLTTHS 2015 quy định tổng hợp đầy đủ các nhiệm vụ nêu tại A, B và C.`],
+      [98,3,`Chứng cứ trong vụ án hình sự là:`,[
+        `Lời khai của bị can.`,
+        `Lời khai của người làm chứng.`,
+        `Vật chứng.`,
+        `Những gì có thật, được thu thập theo trình tự, thủ tục do Bộ luật Tố tụng hình sự quy định.`
+      ],3,`Điều 86 BLTTHS 2015 định nghĩa chứng cứ là những gì có thật, được thu thập theo trình tự, thủ tục luật định, dùng làm căn cứ xác định có hay không có hành vi phạm tội và người thực hiện.`],
+      [99,3,`Tòa án xét xử sơ thẩm vụ án hình sự bằng một bản án nhân danh:`,[
+        `Tòa án nhân dân tối cao.`,
+        `Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam.`,
+        `Quốc hội.`,
+        `Chính phủ.`
+      ],1,`Theo Hiến pháp 2013 và Luật Tổ chức Tòa án nhân dân, bản án của Tòa án nhân danh Nước Cộng hòa Xã hội Chủ nghĩa Việt Nam.`],
+      [100,3,`Cơ quan nào có quyền ra quyết định truy tố bị can trước Tòa án?`,[
+        `Cơ quan điều tra.`,
+        `Tòa án.`,
+        `Viện kiểm sát.`,
+        `Luật sư.`
+      ],2,`Điều 236 và Điều 243 BLTTHS 2015 quy định Viện kiểm sát thực hành quyền công tố, quyết định việc truy tố bị can bằng bản cáo trạng trước Tòa án.`],
+      [101,3,`Bị cáo là người:`,[
+        `Bị khởi tố về hình sự.`,
+        `Đã bị Viện kiểm sát truy tố.`,
+        `Đã bị Tòa án quyết định đưa ra xét xử.`,
+        `Đã bị kết án.`
+      ],2,`Điều 61 khoản 1 BLTTHS 2015 quy định bị cáo là người hoặc pháp nhân đã bị Tòa án quyết định đưa ra xét xử (người bị khởi tố về hình sự là bị can tại Điều 60).`],
+      [102,3,`Nguyên tắc nào đảm bảo mọi phán quyết của Tòa án phải dựa trên kết quả tranh tụng tại phiên tòa?`,[
+        `Nguyên tắc suy đoán vô tội.`,
+        `Nguyên tắc tranh tụng trong xét xử được bảo đảm.`,
+        `Nguyên tắc xét xử công khai.`,
+        `Nguyên tắc độc lập của Thẩm phán.`
+      ],1,`Điều 26 BLTTHS 2015 quy định bảo đảm tranh tụng trong xét xử: bản án, quyết định của Tòa án phải căn cứ vào kết quả kiểm tra, đánh giá chứng cứ và kết quả tranh tụng tại phiên tòa.`],
+      [103,3,`Bắt người trong trường hợp khẩn cấp được tiến hành khi:`,[
+        `Có đủ căn cứ để xác định một người đang chuẩn bị thực hiện tội phạm rất nghiêm trọng hoặc đặc biệt nghiêm trọng.`,
+        `Có người chính mắt trông thấy và xác nhận đúng là người đã thực hiện tội phạm mà xét thấy cần bắt ngay.`,
+        `Tại người hoặc tại chỗ ở của người bị nghi thực hiện tội phạm có dấu vết của tội phạm.`,
+        `Cả A, B và C.`
+      ],3,`Điều 110 BLTTHS 2015 quy định cả 3 căn cứ A, B, C đều là trường hợp được giữ người trong trường hợp khẩn cấp (sau đó ra lệnh bắt người bị giữ trong trường hợp khẩn cấp).`],
+      [104,3,`Ai có quyền kháng cáo bản án, quyết định sơ thẩm hình sự?`,[
+        `Bị cáo, bị hại, người có quyền lợi, nghĩa vụ liên quan.`,
+        `Nguyên đơn dân sự, bị đơn dân sự, người bảo vệ quyền và lợi ích hợp pháp của họ.`,
+        `Người bào chữa.`,
+        `Cả A, B và C.`
+      ],3,`Điều 331 BLTTHS 2015 quy định đầy đủ các chủ thể có quyền kháng cáo gồm bị cáo, bị hại, người bào chữa (cho người dưới 18 tuổi/có nhược điểm), nguyên đơn/bị đơn dân sự, người có quyền lợi nghĩa vụ liên quan...`],
+      [105,3,`Kiểm sát viên là người được bổ nhiệm để thực hiện chức năng:`,[
+        `Xét xử.`,
+        `Điều tra.`,
+        `Thực hành quyền công tố và kiểm sát hoạt động tư pháp.`,
+        `Bào chữa.`
+      ],2,`Theo Điều 42 BLTTHS 2015 và Luật Tổ chức VKSND, Kiểm sát viên được bổ nhiệm để thực hành quyền công tố và kiểm sát hoạt động tư pháp.`],
+      [106,3,`Theo Bộ luật Tố tụng hình sự (sửa đổi, bổ sung năm 2025), hồ sơ vụ án hình sự có thể được lập dưới hình thức nào?`,[
+        `Chỉ lập bằng văn bản giấy.`,
+        `Chỉ lập bằng hồ sơ điện tử.`,
+        `Bằng văn bản giấy hoặc số hóa, sử dụng chữ ký số theo quy định.`,
+        `Chỉ ghi âm, ghi hình.`
+      ],2,`Luật sửa đổi, bổ sung một số điều của BLTTHS năm 2025 bổ sung quy định về số hóa hồ sơ vụ án và sử dụng chữ ký số trong tố tụng hình sự song song với văn bản giấy.`],
+      [107,3,`Người từ đủ bao nhiêu tuổi đến dưới bao nhiêu tuổi phải chịu trách nhiệm hình sự về tội phạm rất nghiêm trọng do cố ý hoặc tội phạm đặc biệt nghiêm trọng?`,[
+        `Từ đủ 12 tuổi đến dưới 14 tuổi.`,
+        `Từ đủ 14 tuổi đến dưới 16 tuổi.`,
+        `Từ đủ 16 tuổi đến dưới 18 tuổi.`,
+        `Từ đủ 18 tuổi đến dưới 20 tuổi.`
+      ],1,`Điều 12 khoản 2 BLHS 2015 quy định người từ đủ 14 tuổi đến dưới 16 tuổi phải chịu TNHS về tội phạm rất nghiêm trọng, tội phạm đặc biệt nghiêm trọng đối với các điều luật cụ thể được liệt kê (tội cố ý).`],
+
+      // PHẦN 5: LUẬT DÂN SỰ & TỐ TỤNG DÂN SỰ
+      [108,4,`Năng lực hành vi dân sự đầy đủ của cá nhân có từ khi nào?`,[
+        `Khi sinh ra.`,
+        `Đủ 6 tuổi.`,
+        `Đủ 15 tuổi.`,
+        `Đủ 18 tuổi.`
+      ],3,`Điều 20 BLDS 2015 quy định người thành niên là người từ đủ 18 tuổi trở lên và có năng lực hành vi dân sự đầy đủ (trừ trường hợp bị Tòa án tuyên mất hoặc hạn chế/có khó khăn trong nhận thức).`],
+      [109,4,`Giao dịch dân sự không tuân thủ quy định về hình thức thì bị vô hiệu khi:`,[
+        `Gây thiệt hại cho người khác.`,
+        `Pháp luật có quy định hình thức là điều kiện có hiệu lực của giao dịch.`,
+        `Một bên yêu cầu hủy bỏ.`,
+        `Giao dịch do người chưa thành niên thực hiện.`
+      ],1,`Điều 117 khoản 2 và Điều 129 BLDS 2015 quy định giao dịch dân sự vi phạm điều kiện có hiệu lực về hình thức thì vô hiệu, trừ trường hợp đã thực hiện ít nhất 2/3 nghĩa vụ và được Tòa án công nhận.`],
+      [110,4,`Thời hiệu khởi kiện về hợp đồng là bao lâu?`,[
+        `01 năm.`,
+        `02 năm.`,
+        `03 năm.`,
+        `05 năm.`
+      ],2,`Điều 429 BLDS 2015 quy định thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền và lợi ích hợp pháp của mình bị xâm phạm.`],
+      [111,4,`Đối tượng nào sau đây không phải là tài sản theo quy định của Bộ luật Dân sự?`,[
+        `Vật.`,
+        `Tiền.`,
+        `Sức khỏe con người.`,
+        `Quyền tài sản.`
+      ],2,`Điều 105 khoản 1 BLDS 2015 quy định tài sản là vật, tiền, giấy tờ có giá và quyền tài sản. Sức khỏe con người là giá trị nhân thân, không phải tài sản.`],
+      [112,4,`Thừa kế theo pháp luật được áp dụng trong trường hợp nào?`,[
+        `Không có di chúc.`,
+        `Di chúc không hợp pháp.`,
+        `Những người thừa kế theo di chúc đều chết trước hoặc chết cùng thời điểm với người lập di chúc.`,
+        `Cả A, B và C.`
+      ],3,`Điều 650 khoản 1 BLDS 2015 quy định đầy đủ các trường hợp áp dụng thừa kế theo pháp luật nêu tại A, B và C.`],
+      [113,4,`Hàng thừa kế thứ nhất bao gồm:`,[
+        `Vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết.`,
+        `Ông nội, bà nội, ông ngoại, bà ngoại, anh ruột, chị ruột, em ruột của người chết.`,
+        `Cụ nội, cụ ngoại, bác ruột, chú ruột, cậu ruột, cô ruột, dì ruột của người chết.`,
+        `Cháu ruột, chắt ruột của người chết.`
+      ],0,`Điều 651 khoản 1 điểm a BLDS 2015 quy định hàng thừa kế thứ nhất gồm: vợ, chồng, cha đẻ, mẹ đẻ, cha nuôi, mẹ nuôi, con đẻ, con nuôi của người chết.`],
+      [114,4,`Pháp nhân là một tổ chức:`,[
+        `Được thành lập hợp pháp.`,
+        `Có cơ cấu tổ chức chặt chẽ.`,
+        `Có tài sản độc lập và tự chịu trách nhiệm bằng tài sản đó; nhân danh mình tham gia các quan hệ pháp luật.`,
+        `Cả A, B và C.`
+      ],3,`Điều 74 khoản 1 BLDS 2015 quy định một tổ chức được công nhận là pháp nhân khi có đủ 4 điều kiện tại A, B và C.`],
+      [115,4,`Bồi thường thiệt hại ngoài hợp đồng phát sinh khi nào?`,[
+        `Có hành vi vi phạm hợp đồng.`,
+        `Có hành vi trái pháp luật xâm phạm đến tính mạng, sức khỏe, danh dự, tài sản của người khác.`,
+        `Khi các bên có thỏa thuận.`,
+        `Khi có yêu cầu của người làm chứng.`
+      ],1,`Điều 584 khoản 1 BLDS 2015 quy định người nào có hành vi xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản, quyền, lợi ích hợp pháp khác của người khác mà gây thiệt hại thì phải bồi thường.`],
+      [116,4,`Hình thức của di chúc bao gồm:`,[
+        `Chỉ có hình thức di chúc bằng văn bản.`,
+        `Chỉ có hình thức di chúc miệng.`,
+        `Di chúc bằng văn bản và di chúc miệng.`,
+        `Di chúc bằng văn bản có người làm chứng và không có người làm chứng.`
+      ],2,`Điều 627 BLDS 2015 quy định di chúc phải được lập thành văn bản; nếu không thể lập được di chúc bằng văn bản thì có thể di chúc miệng.`],
+      [117,4,`Giao dịch dân sự được xác lập bởi người chưa thành niên (từ đủ 6 đến chưa đủ 15 tuổi) thì cần có:`,[
+        `Sự đồng ý của người đại diện theo pháp luật, trừ giao dịch phục vụ nhu cầu sinh hoạt hằng ngày.`,
+        `Sự cho phép của Tòa án.`,
+        `Sự làm chứng của ít nhất 2 người.`,
+        `Sự đồng ý của Ủy ban nhân dân.`
+      ],0,`Điều 21 khoản 3 BLDS 2015 quy định người từ đủ 6 tuổi đến chưa đủ 15 tuổi khi xác lập, thực hiện giao dịch dân sự phải được người đại diện theo pháp luật đồng ý, trừ giao dịch dân sự phục vụ nhu cầu sinh hoạt hàng ngày phù hợp với lứa tuổi.`],
+      [118,4,`Thời hiệu yêu cầu chia di sản thừa kế là bao lâu?`,[
+        `10 năm đối với bất động sản, 30 năm đối với động sản.`,
+        `30 năm đối với bất động sản, 10 năm đối với động sản.`,
+        `20 năm đối với mọi loại tài sản.`,
+        `Không có thời hiệu.`
+      ],1,`Điều 623 khoản 1 BLDS 2015 quy định thời hiệu để người thừa kế yêu cầu chia di sản là 30 năm đối với bất động sản, 10 năm đối với động sản kể từ thời điểm mở thừa kế.`],
+      [119,4,`Hợp đồng vô hiệu không làm phát sinh, thay đổi, chấm dứt quyền, nghĩa vụ dân sự của các bên kể từ thời điểm:`,[
+        `Giao dịch được xác lập.`,
+        `Tòa án tuyên vô hiệu.`,
+        `Các bên phát hiện ra sự vô hiệu.`,
+        `Một trong các bên yêu cầu.`
+      ],0,`Điều 131 khoản 1 BLDS 2015 quy định giao dịch dân sự vô hiệu không làm phát sinh, thay đổi, chấm dứt quyền, nghĩa vụ dân sự của các bên kể từ thời điểm giao dịch được xác lập.`],
+      [120,4,`Cá nhân bị Tòa án tuyên bố mất tích khi:`,[
+        `Biệt tích 6 tháng liền.`,
+        `Biệt tích 1 năm liền.`,
+        `Biệt tích 2 năm liền trở lên và đã áp dụng đầy đủ các biện pháp thông báo, tìm kiếm.`,
+        `Biệt tích 5 năm liền.`
+      ],2,`Điều 68 khoản 1 BLDS 2015 quy định khi một người biệt tích 02 năm liền trở lên, mặc dù đã áp dụng đầy đủ các biện pháp thông báo, tìm kiếm theo quy định nhưng vẫn không có tin tức xác thực là còn sống hay đã chết thì Tòa án có thể tuyên bố mất tích.`],
+      [121,4,`Quyền nào sau đây không thuộc quyền nhân thân?`,[
+        `Quyền đối với họ, tên.`,
+        `Quyền được bảo vệ danh dự, nhân phẩm, uy tín.`,
+        `Quyền sở hữu nhà ở.`,
+        `Quyền xác định lại giới tính.`
+      ],2,`Quyền sở hữu nhà ở là quyền tài sản (vật quyền), không phải quyền nhân thân quy định tại Mục 2 Chương III Phần thứ nhất BLDS 2015.`],
+      [122,4,`Người thừa kế không phụ thuộc vào nội dung của di chúc được hưởng phần di sản bằng:`,[
+        `Một nửa suất của một người thừa kế theo pháp luật.`,
+        `Toàn bộ suất của một người thừa kế theo pháp luật.`,
+        `Hai phần ba suất của một người thừa kế theo pháp luật.`,
+        `Tùy theo quyết định của Tòa án.`
+      ],2,`Điều 644 khoản 1 BLDS 2015 quy định người thừa kế không phụ thuộc vào nội dung di chúc (con chưa thành niên, cha, mẹ, vợ, chồng; con thành niên không có khả năng lao động) được hưởng phần di sản bằng 2/3 suất của một người thừa kế theo pháp luật.`],
+      [123,4,`Trách nhiệm bồi thường thiệt hại do nguồn nguy hiểm cao độ gây ra là trách nhiệm:`,[
+        `Dân sự theo hợp đồng.`,
+        `Dân sự ngoài hợp đồng.`,
+        `Hình sự.`,
+        `Hành chính.`
+      ],1,`Điều 601 BLDS 2015 xếp trách nhiệm bồi thường thiệt hại do nguồn nguy hiểm cao độ (phương tiện giao thông cơ giới, hệ thống tải điện...) vào nhóm bồi thường thiệt hại ngoài hợp đồng.`],
+      [124,4,`Khi bên có nghĩa vụ chậm thực hiện nghĩa vụ thì phải chịu:`,[
+        `Lãi trên số tiền chậm trả.`,
+        `Bồi thường thiệt hại nếu có.`,
+        `Trách nhiệm dân sự do chậm thực hiện nghĩa vụ.`,
+        `Cả A và B.`
+      ],3,`Theo Điều 357 và Điều 360 BLDS 2015, bên chậm thực hiện nghĩa vụ trả tiền phải trả lãi đối với số tiền chậm trả, đồng thời nếu gây thiệt hại thì phải bồi thường thiệt hại theo quy định.`],
+      [125,4,`Hợp đồng tặng cho tài sản là hợp đồng:`,[
+        `Có đền bù.`,
+        `Không có đền bù.`,
+        `Song vụ.`,
+        `Luôn có điều kiện.`
+      ],1,`Điều 457 BLDS 2015 định nghĩa hợp đồng tặng cho tài sản là sự thỏa thuận theo đó bên tặng cho giao tài sản và chuyển quyền sở hữu cho bên được tặng cho mà không yêu cầu đền bù.`],
+      [126,4,`Di sản thừa kế bao gồm:`,[
+        `Chỉ có tài sản riêng của người chết.`,
+        `Phần tài sản của người chết trong khối tài sản chung với người khác.`,
+        `Chỉ có quyền tài sản.`,
+        `Cả A và B.`
+      ],3,`Điều 612 BLDS 2015 quy định di sản bao gồm tài sản riêng của người chết và phần tài sản của người chết trong tài sản chung với người khác.`],
+      [127,4,`Cá nhân đủ điều kiện nào sau đây được lập di chúc mà không cần sự đồng ý của người khác?`,[
+        `Người thành niên minh mẫn, sáng suốt, không bị lừa dối, đe dọa, cưỡng ép.`,
+        `Người từ đủ 15 tuổi đến chưa đủ 18 tuổi.`,
+        `Người đang bị mất năng lực hành vi dân sự.`,
+        `Người đang bị Tòa án tuyên bố hạn chế năng lực hành vi dân sự.`
+      ],0,`Điều 625 và Điều 630 BLDS 2015 quy định người thành niên minh mẫn, sáng suốt, không bị lừa dối, đe dọa, cưỡng ép có quyền tự lập di chúc (người từ đủ 15 đến dưới 18 tuổi phải được cha, mẹ hoặc người giám hộ đồng ý).`],
+      [128,4,`Chủ sở hữu có quyền đòi lại tài sản từ người chiếm hữu, sử dụng tài sản không có căn cứ pháp luật thông qua:`,[
+        `Kiện đòi lại tài sản.`,
+        `Kiện yêu cầu bồi thường thiệt hại.`,
+        `Kiện yêu cầu chấm dứt hành vi cản trở.`,
+        `Cả A, B và C.`
+      ],0,`Theo Điều 166 BLDS 2015, để lấy lại tài sản đang bị người khác chiếm hữu không có căn cứ pháp luật, chủ sở hữu thực hiện quyền đòi lại tài sản (kiện đòi lại tài sản).`],
+      [129,4,`Quyền sở hữu bao gồm những quyền năng nào?`,[
+        `Quyền chiếm hữu.`,
+        `Quyền sử dụng.`,
+        `Quyền định đoạt.`,
+        `Cả ba quyền trên.`
+      ],3,`Điều 158 BLDS 2015 quy định quyền sở hữu bao gồm ba quyền năng: quyền chiếm hữu, quyền sử dụng và quyền định đoạt tài sản của chủ sở hữu.`],
+      [130,4,`Hợp đồng dân sự là:`,[
+        `Sự thỏa thuận của một bên.`,
+        `Sự thỏa thuận giữa các bên về việc xác lập, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự.`,
+        `Cam kết của một bên.`,
+        `Giao dịch do một bên thực hiện.`
+      ],1,`Điều 385 BLDS 2015 định nghĩa hợp đồng là sự thỏa thuận giữa các bên về việc xác lập, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự.`],
+      [131,4,`Quyền nhân thân của cá nhân:`,[
+        `Có thể chuyển giao cho người khác.`,
+        `Không thể chuyển giao cho người khác, trừ trường hợp luật có quy định khác.`,
+        `Luôn gắn liền với tài sản.`,
+        `Do nhà nước quy định.`
+      ],1,`Điều 25 khoản 1 BLDS 2015 quy định quyền nhân thân là quyền dân sự gắn liền với mỗi cá nhân, không thể chuyển giao cho người khác, trừ trường hợp luật khác có liên quan quy định khác.`],
+      [132,4,`Cơ quan nào có thẩm quyền giải quyết các vụ án dân sự?`,[
+        `Ủy ban nhân dân.`,
+        `Tòa án nhân dân.`,
+        `Viện kiểm sát nhân dân.`,
+        `Cơ quan công an.`
+      ],1,`Theo Hiến pháp 2013 và Bộ luật Tố tụng dân sự 2015, Tòa án nhân dân là cơ quan thực hiện quyền tư pháp, có thẩm quyền xét xử, giải quyết các vụ án dân sự.`],
+      [133,4,`Thời hạn chuẩn bị xét xử sơ thẩm đối với vụ án dân sự thông thường là:`,[
+        `01 tháng.`,
+        `02 tháng.`,
+        `04 tháng, trường hợp phức tạp có thể gia hạn nhưng không quá 02 tháng.`,
+        `06 tháng.`
+      ],2,`Điều 203 khoản 1 điểm a BLTTDS 2015 quy định thời hạn chuẩn bị xét xử các vụ án dân sự, hôn nhân và gia đình là 04 tháng kể từ ngày thụ lý; vụ án có tính chất phức tạp có thể gia hạn không quá 02 tháng.`],
+      [134,4,`Đương sự trong vụ án dân sự bao gồm:`,[
+        `Nguyên đơn, bị đơn.`,
+        `Người có quyền lợi, nghĩa vụ liên quan.`,
+        `Cả A và B.`,
+        `Người làm chứng, người giám định.`
+      ],2,`Điều 68 khoản 1 BLTTDS 2015 quy định đương sự trong vụ án dân sự là cơ quan, tổ chức, cá nhân bao gồm nguyên đơn, bị đơn, người có quyền lợi, nghĩa vụ liên quan.`],
+      [135,4,`Phiên tòa sơ thẩm dân sự chỉ được tiến hành khi:`,[
+        `Có mặt tất cả những người tham gia tố tụng.`,
+        `Có mặt nguyên đơn và bị đơn.`,
+        `Có đủ thành viên Hội đồng xét xử và Thư ký phiên tòa.`,
+        `Có mặt đại diện Viện kiểm sát.`
+      ],2,`Theo Điều 222 và 226 BLTTDS 2015, phiên tòa chỉ được tiến hành khi có đủ thành viên Hội đồng xét xử và Thư ký phiên tòa (đương sự vắng mặt lần 2 hoặc có đơn xin xét xử vắng mặt vẫn có thể tiến hành).`],
+      [136,4,`Án phí dân sự sơ thẩm do ai chịu?`,[
+        `Nguyên đơn chịu.`,
+        `Bị đơn chịu.`,
+        `Đương sự phải chịu nếu yêu cầu của họ không được Tòa án chấp nhận (trừ trường hợp được miễn, giảm).`,
+        `Nhà nước chi trả toàn bộ.`
+      ],2,`Điều 147 khoản 1 BLTTDS 2015 quy định đương sự phải chịu án phí sơ thẩm nếu yêu cầu của họ không được Tòa án chấp nhận, trừ trường hợp được miễn hoặc không phải chịu.`],
+      [137,4,`Theo quy định tố tụng dân sự hiện hành, hệ thống Tòa án nhân dân giải quyết vụ việc dân sự gồm các cấp nào?`,[
+        `Tòa án nhân dân cấp huyện và Tòa án nhân dân cấp tỉnh.`,
+        `Tòa án nhân dân cấp tỉnh và Tòa án nhân dân cấp cao.`,
+        `Tòa án nhân dân khu vực, Tòa án nhân dân cấp tỉnh, Tòa án nhân dân cấp cao và Tòa án nhân dân tối cao.`,
+        `Chỉ có Tòa án nhân dân khu vực.`
+      ],2,`Theo Luật Tổ chức TAND sửa đổi và cải cách 2025 được cập nhật trong ngân hàng câu hỏi, hệ thống giải quyết gồm Tòa án nhân dân khu vực, TAND cấp tỉnh, TAND cấp cao và TAND tối cao.`],
+      [138,4,`Xét xử phúc thẩm là việc:`,[
+        `Tòa án cấp trên trực tiếp xét xử lại vụ án mà bản án, quyết định của Tòa án cấp sơ thẩm chưa có hiệu lực pháp luật bị kháng cáo, kháng nghị.`,
+        `Xét xử lại vụ án đã có bản án hiệu lực pháp luật.`,
+        `Xét xử vụ án lần đầu tiên.`,
+        `Xem xét lại quyết định của Chánh án.`
+      ],0,`Điều 270 BLTTDS 2015 quy định xét xử phúc thẩm là việc Tòa án cấp phúc thẩm trực tiếp xét xử lại vụ án mà bản án, quyết định của Tòa án cấp sơ thẩm chưa có hiệu lực pháp luật bị kháng cáo hoặc kháng nghị.`],
+      [139,4,`Thủ tục giám đốc thẩm là để:`,[
+        `Xét xử lại vụ án sơ thẩm.`,
+        `Xét xử phúc thẩm vụ án.`,
+        `Xét lại bản án, quyết định của Tòa án đã có hiệu lực pháp luật nhưng bị kháng nghị vì có vi phạm pháp luật nghiêm trọng.`,
+        `Xét lại bản án do có tình tiết mới.`
+      ],2,`Điều 325 BLTTDS 2015 quy định giám đốc thẩm là xét lại bản án, quyết định đã có hiệu lực pháp luật bị kháng nghị khi phát hiện có vi phạm pháp luật nghiêm trọng trong việc giải quyết vụ án (D là thủ tục tái thẩm).`],
+      [140,4,`Nguyên tắc hai cấp xét xử trong tố tụng dân sự có nghĩa là:`,[
+        `Vụ án được xét xử bởi hai Tòa án khác nhau.`,
+        `Bản án, quyết định của Tòa án cấp sơ thẩm có thể được Tòa án cấp trên trực tiếp xét xử lại theo trình tự phúc thẩm.`,
+        `Vụ án phải qua hai lần xét xử mới có hiệu lực.`,
+        `Đương sự có hai lần quyền kháng cáo.`
+      ],1,`Điều 17 BLTTDS 2015 bảo đảm chế độ xét xử sơ thẩm, phúc thẩm: bản án sơ thẩm có thể bị kháng cáo, kháng nghị để Tòa án cấp trên trực tiếp xét xử lại theo thủ tục phúc thẩm.`],
+      [141,4,`Hòa giải trong tố tụng dân sự là:`,[
+        `Bắt buộc đối với mọi vụ án.`,
+        `Một nguyên tắc, một thủ tục quan trọng nhằm giúp các đương sự thỏa thuận với nhau (trừ những vụ án không được hòa giải hoặc không hòa giải được).`,
+        `Do Thẩm phán tự quyết định.`,
+        `Chỉ tiến hành khi có yêu cầu của cả hai bên.`
+      ],1,`Điều 10 và Điều 205 BLTTDS 2015 quy định Tòa án có trách nhiệm tiến hành hòa giải, trừ các vụ án không được hòa giải (Điều 206) hoặc không tiến hành hòa giải được (Điều 207).`],
+      [142,4,`Ai có quyền kháng nghị theo thủ tục giám đốc thẩm, tái thẩm đối với bản án, quyết định đã có hiệu lực pháp luật của Tòa án?`,[
+        `Đương sự.`,
+        `Chánh án Tòa án nhân dân và Viện trưởng Viện kiểm sát nhân dân có thẩm quyền.`,
+        `Bất kỳ cá nhân, tổ chức nào.`,
+        `Luật sư.`
+      ],1,`Điều 331 và Điều 354 BLTTDS 2015 quy định chỉ Chánh án TAND và Viện trưởng VKSND có thẩm quyền mới có quyền kháng nghị theo thủ tục giám đốc thẩm, tái thẩm.`],
+      [143,4,`Chi phí tố tụng trong vụ án dân sự bao gồm:`,[
+        `Án phí.`,
+        `Chi phí xem xét, thẩm định tại chỗ; chi phí định giá tài sản; chi phí giám định; chi phí cho người làm chứng, người phiên dịch...`,
+        `Lệ phí Tòa án.`,
+        `Chi phí thuê luật sư của đương sự.`
+      ],1,`Mục 2 Chương IX BLTTDS 2015 phân biệt án phí, lệ phí Tòa án với các chi phí tố tụng khác gồm chi phí xem xét thẩm định tại chỗ, định giá, giám định, người làm chứng, người phiên dịch.`],
+      [144,4,`Tòa án ra quyết định đình chỉ giải quyết vụ án dân sự khi:`,[
+        `Nguyên đơn rút toàn bộ đơn khởi kiện (trong trường hợp không có yêu cầu phản tố, yêu cầu độc lập).`,
+        `Nguyên đơn đã được triệu tập hợp lệ lần thứ hai mà vẫn vắng mặt (không vì sự kiện bất khả kháng).`,
+        `Người khởi kiện không có quyền khởi kiện hoặc vụ án đã có bản án/quyết định đình chỉ có hiệu lực.`,
+        `Cả A, B và C.`
+      ],3,`Điều 217 khoản 1 BLTTDS 2015 quy định cả ba trường hợp A, B và C đều là căn cứ Tòa án ra quyết định đình chỉ giải quyết vụ án dân sự.`],
+      [145,4,`Cung cấp chứng cứ và chứng minh trong tố tụng dân sự là nghĩa vụ của ai?`,[
+        `Tòa án.`,
+        `Viện kiểm sát.`,
+        `Đương sự.`,
+        `Người làm chứng.`
+      ],2,`Điều 6 và Điều 91 BLTTDS 2015 quy định đương sự có quyền và nghĩa vụ chủ động thu thập, giao nộp chứng cứ cho Tòa án và chứng minh cho yêu cầu của mình là có căn cứ và hợp pháp.`],
+      [146,4,`Bản án phúc thẩm có hiệu lực pháp luật kể từ khi nào?`,[
+        `Sau 15 ngày kể từ ngày tuyên án.`,
+        `Sau 30 ngày kể từ ngày tuyên án.`,
+        `Kể từ ngày tuyên án.`,
+        `Khi được Chánh án ký.`
+      ],2,`Điều 313 khoản 6 BLTTDS 2015 quy định bản án phúc thẩm có hiệu lực pháp luật kể từ ngày tuyên án.`],
+      [147,4,`Ai có quyền kháng cáo bản án, quyết định sơ thẩm của Tòa án?`,[
+        `Chỉ có nguyên đơn.`,
+        `Chỉ có bị đơn.`,
+        `Đương sự, người đại diện hợp pháp của đương sự, cơ quan, tổ chức, cá nhân khởi kiện.`,
+        `Chỉ có Viện kiểm sát.`
+      ],2,`Điều 271 BLTTDS 2015 quy định đương sự, người đại diện hợp pháp của đương sự, cơ quan, tổ chức, cá nhân khởi kiện (bảo vệ lợi ích công cộng/người khác) có quyền kháng cáo.`],
+      [148,4,`Thời hạn kháng cáo đối với bản án của Tòa án cấp sơ thẩm là bao nhiêu ngày kể từ ngày tuyên án?`,[
+        `07 ngày.`,
+        `15 ngày.`,
+        `20 ngày.`,
+        `30 ngày.`
+      ],1,`Điều 273 khoản 1 BLTTDS 2015 quy định thời hạn kháng cáo đối với bản án của Tòa án cấp sơ thẩm là 15 ngày kể từ ngày tuyên án.`],
+      [149,4,`Theo Bộ luật Tố tụng dân sự (sửa đổi, bổ sung năm 2025), Tòa án nhân dân cấp tỉnh có thẩm quyền phúc thẩm bản án, quyết định chưa có hiệu lực pháp luật của Tòa án nào?`,[
+        `Tòa án nhân dân cấp huyện.`,
+        `Tòa án nhân dân khu vực.`,
+        `Tòa án nhân dân cấp cao.`,
+        `Tòa án nhân dân tối cao.`
+      ],1,`Theo Luật sửa đổi, bổ sung BLTTDS năm 2025, TAND khu vực xét xử sơ thẩm và TAND cấp tỉnh có thẩm quyền phúc thẩm bản án, quyết định chưa có hiệu lực pháp luật của TAND khu vực.`],
+
+      // PHẦN 6: LUẬT HÔN NHÂN VÀ GIA ĐÌNH
+      [150,5,`Độ tuổi kết hôn hợp pháp của nam giới ở Việt Nam là:`,[
+        `Từ đủ 18 tuổi trở lên.`,
+        `Từ đủ 19 tuổi trở lên.`,
+        `Từ đủ 20 tuổi trở lên.`,
+        `Từ đủ 22 tuổi trở lên.`
+      ],2,`Điều 8 khoản 1 điểm a Luật Hôn nhân và Gia đình 2014 quy định nam phải từ đủ 20 tuổi trở lên mới đủ điều kiện kết hôn.`],
+      [151,5,`Độ tuổi kết hôn hợp pháp của nữ giới ở Việt Nam là:`,[
+        `Từ đủ 16 tuổi trở lên.`,
+        `Từ đủ 18 tuổi trở lên.`,
+        `Từ đủ 20 tuổi trở lên.`,
+        `Từ đủ 19 tuổi trở lên.`
+      ],1,`Điều 8 khoản 1 điểm a Luật Hôn nhân và Gia đình 2014 quy định nữ phải từ đủ 18 tuổi trở lên mới đủ điều kiện kết hôn.`],
+      [152,5,`Hành vi nào sau đây bị cấm trong hôn nhân và gia đình?`,[
+        `Kết hôn tự nguyện.`,
+        `Kết hôn giữa những người có họ trong phạm vi ba đời.`,
+        `Vợ chồng bình đẳng.`,
+        `Cha mẹ chăm sóc con cái.`
+      ],1,`Điều 5 khoản 2 điểm d Luật HN&GĐ 2014 nghiêm cấm kết hôn hoặc chung sống như vợ chồng giữa những người cùng dòng máu về trực hệ hoặc có họ trong phạm vi ba đời.`],
+      [153,5,`Tài sản nào sau đây là tài sản riêng của vợ, chồng?`,[
+        `Tiền lương, tiền công.`,
+        `Tài sản được thừa kế riêng trong thời kỳ hôn nhân.`,
+        `Thu nhập hợp pháp khác trong thời kỳ hôn nhân.`,
+        `Tài sản vợ chồng thỏa thuận là tài sản chung.`
+      ],1,`Điều 43 khoản 1 Luật HN&GĐ 2014 quy định tài sản được thừa kế riêng, được tặng cho riêng trong thời kỳ hôn nhân là tài sản riêng của vợ, chồng.`],
+      [154,5,`Việc ly hôn do ai quyết định?`,[
+        `Tòa án nhân dân.`,
+        `Ủy ban nhân dân cấp xã.`,
+        `Hội phụ nữ.`,
+        `Hai bên vợ chồng tự thỏa thuận.`
+      ],0,`Điều 51, 55, 56 Luật HN&GĐ 2014 quy định Tòa án là cơ quan duy nhất có thẩm quyền giải quyết và ra quyết định công nhận thuận tình ly hôn hoặc giải quyết ly hôn theo yêu cầu của một bên.`],
+      [155,5,`Tòa án giải quyết cho ly hôn khi có căn cứ về việc:`,[
+        `Vợ chồng có mâu thuẫn.`,
+        `Một bên vợ hoặc chồng ngoại tình.`,
+        `Tình trạng trầm trọng, đời sống chung không thể kéo dài, mục đích của hôn nhân không đạt được.`,
+        `Vợ chồng sống ly thân 6 tháng.`
+      ],2,`Điều 56 khoản 1 Luật HN&GĐ 2014 quy định Tòa án giải quyết cho ly hôn nếu có căn cứ về hành vi bạo lực gia đình hoặc vi phạm nghiêm trọng quyền, nghĩa vụ làm cho hôn nhân lâm vào tình trạng trầm trọng, đời sống chung không thể kéo dài, mục đích hôn nhân không đạt được.`],
+      [156,5,`Sau khi ly hôn, việc trông nom, chăm sóc, nuôi dưỡng con do ai quyết định?`,[
+        `Do cha quyết định.`,
+        `Do mẹ quyết định.`,
+        `Do vợ, chồng thỏa thuận; nếu không thỏa thuận được thì Tòa án quyết định.`,
+        `Do ông bà nội, ngoại quyết định.`
+      ],2,`Điều 81 khoản 2 Luật HN&GĐ 2014 quy định vợ, chồng thỏa thuận về người trực tiếp nuôi con; trường hợp không thỏa thuận được thì Tòa án quyết định giao con cho một bên căn cứ vào quyền lợi về mọi mặt của con.`],
+      [157,5,`Chế độ tài sản của vợ chồng theo luật định là:`,[
+        `Chế độ tài sản riêng.`,
+        `Chế độ tài sản chung.`,
+        `Chế độ tài sản thỏa thuận.`,
+        `Chế độ tài sản cộng đồng tự động.`
+      ],1,`Theo Điều 28 và Điều 33 Luật HN&GĐ 2014, nếu vợ chồng không lựa chọn chế độ tài sản theo thỏa thuận thì áp dụng chế độ tài sản theo luật định (chế độ tài sản chung hợp nhất của vợ chồng đối với tài sản hình thành trong thời kỳ hôn nhân).`],
+      [158,5,`Việc kết hôn phải được:`,[
+        `Cha mẹ hai bên đồng ý.`,
+        `Đăng ký tại cơ quan nhà nước có thẩm quyền.`,
+        `Tổ chức lễ cưới.`,
+        `Thông báo cho hàng xóm.`
+      ],1,`Điều 9 khoản 1 Luật HN&GĐ 2014 quy định việc kết hôn phải được đăng ký và do cơ quan nhà nước có thẩm quyền thực hiện; không đăng ký thì không có giá trị pháp lý.`],
+      [159,5,`Nghĩa vụ cấp dưỡng được đặt ra khi nào?`,[
+        `Giữa cha mẹ và con.`,
+        `Giữa anh, chị, em với nhau.`,
+        `Giữa vợ và chồng khi ly hôn.`,
+        `Cả A, B và C, nếu có các điều kiện theo luật định.`
+      ],3,`Chương VII (Điều 107–115) Luật HN&GĐ 2014 quy định nghĩa vụ cấp dưỡng giữa cha mẹ và con, giữa anh chị em, giữa ông bà và cháu, giữa vợ và chồng khi ly hôn khi đáp ứng đủ điều kiện luật định.`],
+      [160,5,`Mang thai hộ vì mục đích nhân đạo có được pháp luật Việt Nam cho phép không?`,[
+        `Không.`,
+        `Có, nhưng phải tuân theo các điều kiện nghiêm ngặt của pháp luật.`,
+        `Chỉ cho phép đối với người thân thích cùng dòng máu.`,
+        `Tùy từng trường hợp do vợ chồng thỏa thuận.`
+      ],1,`Điều 94, 95 Luật HN&GĐ 2014 cho phép mang thai hộ vì mục đích nhân đạo khi đáp ứng đầy đủ các điều kiện nghiêm ngặt của pháp luật (người mang thai hộ là người thân thích cùng hàng, đã từng sinh con, chỉ được mang thai hộ một lần...).`],
+      [161,5,`Vợ chồng có quyền và nghĩa vụ ngang nhau trong việc:`,[
+        `Lựa chọn nơi cư trú.`,
+        `Tôn trọng danh dự, nhân phẩm, uy tín của nhau.`,
+        `Cùng nhau xây dựng gia đình no ấm, bình đẳng.`,
+        `Cả A, B và C.`
+      ],3,`Các Điều 17, 19, 20, 21 Luật HN&GĐ 2014 khẳng định vợ chồng bình đẳng với nhau về mọi mặt trong gia đình như lựa chọn nơi cư trú, tôn trọng danh dự nhân phẩm và xây dựng gia đình.`],
+      [162,5,`Cha dượng, mẹ kế có nghĩa vụ và quyền trông nom, nuôi dưỡng, chăm sóc, giáo dục con riêng của bên kia khi nào?`,[
+        `Trong mọi trường hợp.`,
+        `Khi cùng chung sống với con riêng.`,
+        `Khi cha đẻ, mẹ đẻ của đứa trẻ yêu cầu.`,
+        `Khi Tòa án quyết định.`
+      ],1,`Điều 79 khoản 1 Luật HN&GĐ 2014 quy định cha dượng, mẹ kế có quyền và nghĩa vụ trông nom, nuôi dưỡng, chăm sóc, giáo dục con riêng của bên kia cùng sống chung với mình.`],
+      [163,5,`Chồng không có quyền yêu cầu ly hôn trong trường hợp nào?`,[
+        `Vợ đang có thai.`,
+        `Vợ đang sinh con hoặc đang nuôi con dưới 12 tháng tuổi.`,
+        `Vợ đang đi công tác xa.`,
+        `Cả A và B.`
+      ],3,`Điều 51 khoản 3 Luật HN&GĐ 2014 quy định chồng không có quyền yêu cầu ly hôn trong trường hợp vợ đang có thai, sinh con hoặc đang nuôi con dưới 12 tháng tuổi.`],
+      [164,5,`Nợ chung của vợ chồng là khoản nợ:`,[
+        `Do một bên xác lập vì nhu cầu riêng.`,
+        `Phát sinh từ giao dịch do vợ chồng cùng thỏa thuận xác lập.`,
+        `Nghĩa vụ bồi thường thiệt hại mà theo quy định của pháp luật vợ chồng cùng phải chịu trách nhiệm.`,
+        `Cả B và C.`
+      ],3,`Điều 37 Luật HN&GĐ 2014 quy định nghĩa vụ chung về tài sản của vợ chồng bao gồm nghĩa vụ phát sinh từ giao dịch do vợ chồng cùng thỏa thuận và nghĩa vụ bồi thường thiệt hại mà vợ chồng cùng phải chịu trách nhiệm.`],
+      [165,5,`Việc xác định cha, mẹ cho con được thực hiện dựa trên nguyên tắc nào?`,[
+        `Suy đoán pháp lý (con sinh ra trong thời kỳ hôn nhân).`,
+        `Giám định gen (ADN).`,
+        `Sự thỏa thuận của các bên.`,
+        `Cả A, B và C (theo quy định của Luật Hôn nhân và Gia đình).`
+      ],3,`Các Điều 88–90 Luật HN&GĐ 2014 cho phép xác định cha, mẹ, con thông qua nguyên tắc suy đoán pháp lý đối với con sinh trong thời kỳ hôn nhân, nhận cha mẹ con tại cơ quan hộ tịch hoặc chứng cứ giám định ADN tại Tòa án.`],
+      [166,5,`Ly thân có làm chấm dứt quan hệ hôn nhân không?`,[
+        `Có.`,
+        `Không.`,
+        `Có, nếu ly thân trên 2 năm.`,
+        `Có, nếu có sự đồng ý của cả hai bên.`
+      ],1,`Pháp luật Việt Nam không công nhận chế định ly thân là căn cứ chấm dứt quan hệ hôn nhân; hôn nhân chỉ chấm dứt khi vợ/chồng chết hoặc có bản án, quyết định ly hôn có hiệu lực của Tòa án (Điều 57, 65 Luật HN&GĐ).`],
+      [167,5,`Khi chia tài sản chung của vợ chồng, Tòa án sẽ xem xét yếu tố nào?`,[
+        `Hoàn cảnh của gia đình và của vợ, chồng.`,
+        `Công sức đóng góp của vợ, chồng.`,
+        `Lỗi của mỗi bên trong vi phạm quyền, nghĩa vụ của vợ chồng.`,
+        `Cả A, B và C.`
+      ],3,`Điều 59 khoản 2 Luật HN&GĐ 2014 quy định tài sản chung chia đôi nhưng có tính đến hoàn cảnh gia đình, công sức đóng góp, bảo vệ lợi ích chính đáng trong nghề nghiệp và lỗi của mỗi bên.`],
+      [168,5,`Quan hệ giữa các thành viên khác trong gia đình (ông bà, cháu; anh chị em) chủ yếu được điều chỉnh bởi:`,[
+        `Luật Hôn nhân và Gia đình.`,
+        `Luật Dân sự.`,
+        `Phong tục tập quán.`,
+        `Đạo đức.`
+      ],0,`Các Điều 103–106 Luật HN&GĐ 2014 trực tiếp quy định quyền và nghĩa vụ giữa ông bà và cháu, giữa anh, chị, em và các thành viên khác trong gia đình.`],
+      [169,5,`Điều kiện để kết hôn bao gồm:`,[
+        `Nam từ đủ 20 tuổi, nữ từ đủ 18 tuổi trở lên.`,
+        `Việc kết hôn do nam và nữ tự nguyện quyết định.`,
+        `Không bị mất năng lực hành vi dân sự và không thuộc các trường hợp cấm kết hôn.`,
+        `Cả A, B và C.`
+      ],3,`Điều 8 khoản 1 Luật HN&GĐ 2014 quy định đủ 4 điều kiện kết hôn tương ứng với A, B và C.`],
+      [170,5,`Thỏa thuận về chế độ tài sản của vợ chồng phải được lập dưới hình thức nào?`,[
+        `Lời nói.`,
+        `Email.`,
+        `Văn bản có công chứng hoặc chứng thực.`,
+        `Bất kỳ hình thức nào.`
+      ],2,`Điều 47 Luật HN&GĐ 2014 quy định thỏa thuận về chế độ tài sản của vợ chồng phải được lập trước khi kết hôn, bằng hình thức văn bản có công chứng hoặc chứng thực.`],
+      [171,5,`Khi ly hôn, con từ đủ bao nhiêu tuổi trở lên phải được xem xét nguyện vọng trực tiếp ở với ai?`,[
+        `05 tuổi.`,
+        `07 tuổi.`,
+        `09 tuổi.`,
+        `12 tuổi.`
+      ],1,`Điều 81 khoản 2 Luật HN&GĐ 2014 quy định nếu con từ đủ 07 tuổi trở lên thì phải xem xét nguyện vọng của con khi giải quyết việc giao người trực tiếp nuôi con.`],
+      [172,5,`Kết hôn trái pháp luật là việc nam, nữ đã đăng ký kết hôn tại cơ quan nhà nước có thẩm quyền nhưng:`,[
+        `Không tổ chức đám cưới.`,
+        `Vi phạm điều kiện kết hôn theo quy định của pháp luật.`,
+        `Không có tài sản chung.`,
+        `Đăng ký ở tỉnh khác nơi cư trú.`
+      ],1,`Điều 3 khoản 6 Luật HN&GĐ 2014 định nghĩa kết hôn trái pháp luật là việc đã đăng ký kết hôn tại cơ quan có thẩm quyền nhưng một bên hoặc cả hai bên vi phạm điều kiện kết hôn theo Điều 8.`],
+      [173,5,`Khi vợ chồng ly hôn, quyền nuôi con dưới 36 tháng tuổi thông thường được giao cho ai?`,[
+        `Người có thu nhập cao hơn.`,
+        `Mẹ, trừ trường hợp mẹ không đủ điều kiện để trực tiếp trông nom, chăm sóc, nuôi dưỡng, giáo dục con hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con.`,
+        `Cha.`,
+        `Ông bà nội hoặc ngoại.`
+      ],1,`Điều 81 khoản 3 Luật HN&GĐ 2014 quy định con dưới 36 tháng tuổi được giao cho mẹ trực tiếp nuôi, trừ trường hợp mẹ không đủ điều kiện hoặc cha mẹ có thỏa thuận khác phù hợp với lợi ích của con.`],
+
+      // PHẦN 7: LUẬT LAO ĐỘNG
+      [174,6,`Hợp đồng lao động phải được giao kết theo nguyên tắc nào?`,[
+        `Tự nguyện, bình đẳng, thiện chí, hợp tác và trung thực.`,
+        `Mệnh lệnh, phục tùng.`,
+        `Do người sử dụng lao động quyết định.`,
+        `Do người lao động quyết định.`
+      ],0,`Điều 15 Bộ luật Lao động 2019 quy định nguyên tắc giao kết hợp đồng lao động là tự nguyện, bình đẳng, thiện chí, hợp tác, trung thực và tự do giao kết nhưng không trái pháp luật, thỏa ước lao động tập thể và đạo đức xã hội.`],
+      [175,6,`Thời gian thử việc đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên là không quá:`,[
+        `30 ngày.`,
+        `60 ngày.`,
+        `90 ngày.`,
+        `180 ngày.`
+      ],1,`Điều 25 khoản 2 BLLĐ 2019 quy định thời gian thử việc không quá 60 ngày đối với công việc có chức danh nghề nghiệp cần trình độ chuyên môn, kỹ thuật từ cao đẳng trở lên (180 ngày chỉ áp dụng cho người quản lý doanh nghiệp).`],
+      [176,6,`Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động khi nào?`,[
+        `Người lao động ốm đau, tai nạn lao động.`,
+        `Người lao động thường xuyên không hoàn thành công việc theo hợp đồng lao động được xác định theo tiêu chí đánh giá mức độ hoàn thành công việc trong quy chế của người sử dụng lao động.`,
+        `Lao động nữ mang thai.`,
+        `Người lao động nghỉ phép năm.`
+      ],1,`Điều 36 khoản 1 điểm a BLLĐ 2019 cho phép NSDLĐ đơn phương chấm dứt HĐLĐ khi NLĐ thường xuyên không hoàn thành công việc theo tiêu chí đánh giá trong quy chế đã ban hành (các trường hợp A, C, D thuộc trường hợp cấm đơn phương tại Điều 37).`],
+      [177,6,`Tuổi tối thiểu của người lao động là:`,[
+        `Đủ 13 tuổi.`,
+        `Đủ 15 tuổi.`,
+        `Đủ 16 tuổi.`,
+        `Đủ 18 tuổi.`
+      ],1,`Điều 3 khoản 1 BLLĐ 2019 quy định độ tuổi lao động tối thiểu của người lao động là đủ 15 tuổi, trừ trường hợp sử dụng lao động chưa đủ 15 tuổi theo Điều 145.`],
+      [178,6,`Có mấy loại hợp đồng lao động theo quy định của Bộ luật Lao động 2019?`,[
+        `2 loại: Hợp đồng lao động không xác định thời hạn và hợp đồng lao động xác định thời hạn.`,
+        `3 loại: Hợp đồng mùa vụ, hợp đồng xác định thời hạn và hợp đồng không xác định thời hạn.`,
+        `4 loại.`,
+        `1 loại duy nhất.`
+      ],0,`Điều 20 khoản 1 BLLĐ 2019 bỏ hợp đồng mùa vụ dưới 12 tháng, chỉ còn 2 loại: HĐLĐ không xác định thời hạn và HĐLĐ xác định thời hạn (không quá 36 tháng).`],
+      [179,6,`Thời giờ làm việc bình thường không quá:`,[
+        `08 giờ trong 01 ngày và 40 giờ trong 01 tuần.`,
+        `08 giờ trong 01 ngày và 48 giờ trong 01 tuần.`,
+        `10 giờ trong 01 ngày và 48 giờ trong 01 tuần.`,
+        `12 giờ trong 01 ngày và 56 giờ trong 01 tuần.`
+      ],1,`Điều 105 khoản 1 BLLĐ 2019 quy định thời giờ làm việc bình thường không quá 08 giờ trong 01 ngày và không quá 48 giờ trong 01 tuần.`],
+      [180,6,`Tranh chấp lao động cá nhân phải được giải quyết thông qua thủ tục nào trước khi yêu cầu Tòa án?`,[
+        `Hòa giải của hòa giải viên lao động (trừ một số trường hợp không bắt buộc).`,
+        `Trọng tài lao động.`,
+        `Thủ tục khiếu nại.`,
+        `Có thể yêu cầu Tòa án giải quyết ngay.`
+      ],0,`Điều 188 khoản 1 BLLĐ 2019 quy định tranh chấp lao động cá nhân phải được giải quyết thông qua thủ tục hòa giải của hòa giải viên lao động trước khi yêu cầu Hội đồng trọng tài hoặc Tòa án, trừ các ngoại lệ (như sa thải, đơn phương chấm dứt, BHXH...).`],
+      [181,6,`Người lao động được nghỉ làm việc, hưởng nguyên lương trong những ngày lễ, tết nào sau đây?`,[
+        `Tết Dương lịch, Tết Âm lịch, Ngày Chiến thắng, Ngày Quốc tế lao động, Ngày Quốc khánh.`,
+        `Giỗ Tổ Hùng Vương.`,
+        `Cả A và B.`,
+        `Chỉ có Tết Âm lịch.`
+      ],2,`Điều 112 khoản 1 BLLĐ 2019 quy định NLĐ được nghỉ hưởng nguyên lương vào Tết Dương lịch (1 ngày), Tết Âm lịch (5 ngày), Ngày Chiến thắng 30/4 (1 ngày), Quốc tế lao động 1/5 (1 ngày), Quốc khánh 2/9 (2 ngày) và Giỗ Tổ Hùng Vương 10/3 âm lịch (1 ngày).`],
+      [182,6,`Tiền lương của người lao động trong thời gian thử việc ít nhất bằng:`,[
+        `70% mức lương của công việc đó.`,
+        `80% mức lương của công việc đó.`,
+        `85% mức lương của công việc đó.`,
+        `100% mức lương của công việc đó.`
+      ],2,`Điều 26 BLLĐ 2019 quy định tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.`],
+      [183,6,`Mỗi tuần, người lao động được nghỉ ít nhất:`,[
+        `12 giờ.`,
+        `24 giờ liên tục.`,
+        `36 giờ.`,
+        `48 giờ.`
+      ],1,`Điều 111 khoản 1 BLLĐ 2019 quy định mỗi tuần, người lao động được nghỉ ít nhất 24 giờ liên tục.`],
+      [184,6,`Sa thải là hình thức xử lý kỷ luật lao động nặng nhất được áp dụng trong trường hợp nào?`,[
+        `Người lao động tự ý bỏ việc 03 ngày trong một tháng.`,
+        `Người lao động có hành vi trộm cắp, tham ô, đánh bạc, cố ý gây thương tích, sử dụng ma túy tại nơi làm việc.`,
+        `Người lao động đi muộn về sớm.`,
+        `Người lao động không hoàn thành nhiệm vụ.`
+      ],1,`Điều 125 BLLĐ 2019 quy định sa thải áp dụng với hành vi trộm cắp, tham ô, đánh bạc, cố ý gây thương tích, sử dụng ma túy tại nơi làm việc; còn tự ý bỏ việc phải từ 05 ngày cộng dồn trong 30 ngày mới đủ căn cứ sa thải.`],
+      [185,6,`An toàn lao động, vệ sinh lao động là trách nhiệm của ai?`,[
+        `Người lao động.`,
+        `Người sử dụng lao động.`,
+        `Cả người lao động và người sử dụng lao động (cùng các cơ quan, tổ chức liên quan theo luật định).`,
+        `Nhà nước.`
+      ],2,`Điều 132 BLLĐ 2019 và Luật An toàn, vệ sinh lao động quy định NSDLĐ, NLĐ và các cơ quan, tổ chức liên quan đều có trách nhiệm tuân thủ và thực hiện quy định về an toàn, vệ sinh lao động.`],
+      [186,6,`Người lao động có quyền đơn phương chấm dứt hợp đồng lao động không xác định thời hạn mà không cần lý do, nhưng phải báo trước bao nhiêu ngày?`,[
+        `Ít nhất 3 ngày.`,
+        `Ít nhất 30 ngày.`,
+        `Ít nhất 45 ngày.`,
+        `Ít nhất 120 ngày.`
+      ],2,`Điều 35 khoản 1 điểm a BLLĐ 2019 quy định NLĐ làm việc theo HĐLĐ không xác định thời hạn có quyền đơn phương chấm dứt không cần lý do nhưng phải báo trước ít nhất 45 ngày (30 ngày áp dụng với HĐLĐ xác định thời hạn 12–36 tháng).`],
+      [187,6,`Giải quyết tranh chấp lao động tập thể về lợi ích thuộc thẩm quyền của chủ thể nào trước khi đình công hoặc yêu cầu giải quyết?`,[
+        `Hòa giải viên lao động.`,
+        `Hội đồng trọng tài lao động.`,
+        `Tòa án nhân dân.`,
+        `Chủ tịch Ủy ban nhân dân cấp tỉnh.`
+      ],0,`Điều 195 khoản 2 BLLĐ 2019 quy định tranh chấp lao động tập thể về lợi ích bắt buộc phải qua thủ tục hòa giải của Hòa giải viên lao động trước khi yêu cầu Hội đồng trọng tài lao động giải quyết hoặc tiến hành đình công.`],
+      [188,6,`Tiền lương làm thêm giờ vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương, ít nhất bằng bao nhiêu % so với tiền lương ngày làm việc bình thường (chưa kể tiền lương ngày lễ, tết, ngày nghỉ có hưởng lương)?`,[
+        `150%.`,
+        `200%.`,
+        `300%.`,
+        `400%.`
+      ],2,`Điều 98 khoản 1 điểm c BLLĐ 2019 quy định làm thêm giờ vào ngày nghỉ lễ, tết, ngày nghỉ có hưởng lương được trả ít nhất bằng 300% chưa kể tiền lương ngày lễ, tết, ngày nghỉ có hưởng lương đối với NLĐ hưởng lương ngày.`],
+      [189,6,`Tranh chấp lao động tập thể về quyền là tranh chấp về:`,[
+        `Việc giải thích và thực hiện quy định của pháp luật lao động, thỏa ước lao động tập thể, nội quy lao động...`,
+        `Việc thương lượng, ký kết thỏa ước lao động tập thể.`,
+        `Yêu cầu thiết lập các điều kiện lao động mới cao hơn luật định.`,
+        `Tranh chấp giữa hai người sử dụng lao động.`
+      ],0,`Điều 179 khoản 2 BLLĐ 2019 định nghĩa tranh chấp lao động tập thể về quyền là tranh chấp giữa tập thể NLĐ với NSDLĐ phát sinh từ việc giải thích và thực hiện quy định của pháp luật lao động, thỏa ước, nội quy lao động (B và C là tranh chấp về lợi ích).`],
+      [190,6,`Thỏa ước lao động tập thể là:`,[
+        `Thỏa thuận giữa cá nhân người lao động và người sử dụng lao động.`,
+        `Thỏa thuận đạt được thông qua thương lượng tập thể và được các bên ký kết theo quy định của pháp luật.`,
+        `Quyết định của người sử dụng lao động.`,
+        `Quy định của pháp luật lao động.`
+      ],1,`Điều 75 khoản 1 BLLĐ 2019 định nghĩa thỏa ước lao động tập thể là thỏa thuận đạt được thông qua thương lượng tập thể và được các bên ký kết bằng văn bản.`],
+      [191,6,`Lao động nữ trong thời gian nuôi con dưới 12 tháng tuổi được nghỉ mỗi ngày bao nhiêu phút trong thời gian làm việc mà vẫn hưởng đủ lương?`,[
+        `30 phút.`,
+        `60 phút.`,
+        `90 phút.`,
+        `120 phút.`
+      ],1,`Điều 137 khoản 4 BLLĐ 2019 quy định lao động nữ trong thời gian nuôi con dưới 12 tháng tuổi được nghỉ mỗi ngày 60 phút trong thời gian làm việc và vẫn được hưởng đủ tiền lương theo HĐLĐ.`],
+      [192,6,`Trợ cấp thôi việc được áp dụng khi chấm dứt hợp đồng lao động trong trường hợp nào?`,[
+        `Người lao động bị sa thải.`,
+        `Người lao động đơn phương chấm dứt hợp đồng trái pháp luật.`,
+        `Người lao động làm việc thường xuyên từ đủ 12 tháng trở lên chấm dứt hợp đồng lao động hợp pháp (trừ các trường hợp luật quy định khác như đủ điều kiện hưởng lương hưu, bị sa thải...).`,
+        `Người lao động bị xử lý kỷ luật kéo dài thời hạn nâng lương.`
+      ],2,`Điều 46 BLLĐ 2019 quy định người lao động làm việc thường xuyên từ đủ 12 tháng trở lên khi chấm dứt HĐLĐ đúng luật được hưởng trợ cấp thôi việc (trừ trường hợp đủ điều kiện hưởng lương hưu, đơn phương trái luật hoặc bị sa thải).`],
+      [193,6,`Nội quy lao động phải được ban hành dưới hình thức nào?`,[
+        `Lời nói.`,
+        `Văn bản.`,
+        `Thỏa thuận miệng.`,
+        `Tin nhắn cá nhân.`
+      ],1,`Điều 118 khoản 1 BLLĐ 2019 quy định người sử dụng lao động phải ban hành nội quy lao động; nếu sử dụng từ 10 NLĐ trở lên thì nội quy lao động phải bằng văn bản.`],
+      [194,6,`Hợp đồng lao động xác định thời hạn là hợp đồng mà trong đó hai bên xác định thời hạn, thời điểm chấm dứt hiệu lực của hợp đồng trong thời gian không quá:`,[
+        `12 tháng.`,
+        `24 tháng.`,
+        `36 tháng.`,
+        `60 tháng.`
+      ],2,`Điều 20 khoản 1 điểm b BLLĐ 2019 quy định thời hạn tối đa của hợp đồng lao động xác định thời hạn là không quá 36 tháng kể từ thời điểm có hiệu lực của hợp đồng.`],
+      [195,6,`Đình công là:`,[
+        `Sự ngừng việc tạm thời, tự nguyện và có tổ chức của người lao động nhằm mục đích giải quyết tranh chấp lao động tập thể.`,
+        `Hành vi vi phạm kỷ luật lao động.`,
+        `Quyền của người sử dụng lao động.`,
+        `Luôn luôn bất hợp pháp.`
+      ],0,`Điều 198 BLLĐ 2019 định nghĩa đình công là sự ngừng việc tạm thời, tự nguyện và có tổ chức của người lao động nhằm đạt được yêu cầu trong quá trình giải quyết tranh chấp lao động.`],
+      [196,6,`Đối thoại tại nơi làm việc được tiến hành định kỳ:`,[
+        `01 năm một lần.`,
+        `06 tháng một lần.`,
+        `03 tháng một lần.`,
+        `Ít nhất 01 năm một lần (và khi có yêu cầu của một hoặc các bên hoặc khi có vụ việc theo quy định của Bộ luật Lao động 2019).`
+      ],3,`Điều 63 khoản 2 BLLĐ 2019 quy định NSDLĐ phải tổ chức đối thoại tại nơi làm việc định kỳ ít nhất 01 năm một lần, khi có yêu cầu của một hoặc các bên, và khi có các vụ việc quy định tại các điều 36, 42, 44, 93, 104, 118.`],
+      [197,6,`Người sử dụng lao động không được sử dụng người lao động làm thêm giờ trong trường hợp nào?`,[
+        `Lao động nữ mang thai từ tháng thứ 7 trở đi (hoặc từ tháng thứ 6 nếu làm việc ở vùng cao, vùng sâu, vùng xa, biên giới, hải đảo).`,
+        `Người chưa thành niên (đủ 15 đến dưới 18 tuổi).`,
+        `Lao động nữ đang nuôi con dưới 12 tháng tuổi.`,
+        `Cả A, B và C.`
+      ],3,`Điều 137 và Điều 147 BLLĐ 2019 cấm sử dụng làm thêm giờ đối với lao động nữ mang thai từ tháng thứ 7 (hoặc thứ 6 ở vùng sâu vùng xa), lao động nữ nuôi con dưới 12 tháng tuổi (trừ khi đồng ý? Không, luật cấm làm thêm giờ cả 2 trường hợp trừ người chưa thành niên một số nghề đặc thù) — cả A, B, C đều thuộc nhóm hạn chế/cấm làm thêm giờ.`],
+      [198,6,`Tổng số giờ làm thêm của người lao động trong 01 tháng không quá bao nhiêu giờ theo Bộ luật Lao động 2019?`,[
+        `20 giờ.`,
+        `30 giờ.`,
+        `40 giờ.`,
+        `60 giờ.`
+      ],2,`Điều 107 khoản 2 điểm b BLLĐ 2019 nâng giới hạn giờ làm thêm thông thường trong 01 tháng từ 30 giờ lên không quá 40 giờ (tối đa 200 giờ/năm, hoặc 300 giờ/năm ở một số ngành nghề).`],
+      [199,6,`Thời hiệu xử lý kỷ luật lao động thông thường là bao nhiêu tháng kể từ ngày có hành vi vi phạm?`,[
+        `03 tháng.`,
+        `06 tháng.`,
+        `12 tháng.`,
+        `24 tháng.`
+      ],1,`Điều 123 khoản 1 BLLĐ 2019 quy định thời hiệu xử lý kỷ luật lao động là 06 tháng kể từ ngày xảy ra hành vi vi phạm (12 tháng nếu liên quan trực tiếp đến tài chính, tài sản, tiết lộ bí mật công nghệ/kinh doanh).`],
+
+      // PHẦN 8: LUẬT SỞ HỮU TRÍ TUỆ
+      [200,7,`Quyền tác giả đối với tác phẩm phát sinh khi nào?`,[
+        `Khi tác phẩm được đăng ký tại cơ quan nhà nước.`,
+        `Khi tác phẩm được công bố.`,
+        `Khi tác phẩm được sáng tạo và thể hiện dưới một hình thức vật chất nhất định, không phân biệt nội dung, chất lượng, hình thức, phương tiện, ngôn ngữ, đã công bố hay chưa công bố, đã đăng ký hay chưa đăng ký.`,
+        `Khi tác phẩm được sử dụng.`
+      ],2,`Điều 6 khoản 1 Luật Sở hữu trí tuệ 2005 (sửa đổi 2022) quy định quyền tác giả phát sinh tự động kể từ khi tác phẩm được sáng tạo và thể hiện dưới một hình thức vật chất nhất định.`],
+      [201,7,`Sáng chế được bảo hộ dưới hình thức nào?`,[
+        `Chỉ dẫn địa lý.`,
+        `Nhãn hiệu.`,
+        `Bằng độc quyền sáng chế (hoặc Bằng độc quyền giải pháp hữu ích nếu đáp ứng điều kiện tương ứng).`,
+        `Quyền tác giả.`
+      ],2,`Điều 58 và Điều 92 Luật SHTT quy định sáng chế được bảo hộ bằng việc cấp Bằng độc quyền sáng chế (hoặc Bằng độc quyền giải pháp hữu ích nếu không đáp ứng trình độ sáng tạo nhưng không phải hiểu biết thông thường).`],
+      [202,7,`Nhãn hiệu được bảo hộ trong thời hạn bao lâu?`,[
+        `5 năm.`,
+        `10 năm kể từ ngày nộp đơn, có thể gia hạn nhiều lần liên tiếp, mỗi lần 10 năm.`,
+        `20 năm.`,
+        `Vô thời hạn.`
+      ],1,`Điều 93 khoản 6 Luật SHTT quy định Giấy chứng nhận đăng ký nhãn hiệu có hiệu lực từ ngày cấp đến hết 10 năm kể từ ngày nộp đơn và có thể gia hạn nhiều lần liên tiếp, mỗi lần 10 năm.`],
+      [203,7,`Quyền liên quan đến quyền tác giả là quyền của tổ chức, cá nhân đối với:`,[
+        `Cuộc biểu diễn, bản ghi âm, ghi hình, chương trình phát sóng, tín hiệu vệ tinh mang chương trình được mã hóa.`,
+        `Sáng chế, kiểu dáng công nghiệp.`,
+        `Nhãn hiệu, tên thương mại.`,
+        `Bí mật kinh doanh.`
+      ],0,`Điều 4 khoản 3 và Điều 17 Luật SHTT quy định đối tượng quyền liên quan gồm cuộc biểu diễn, bản ghi âm, ghi hình, chương trình phát sóng và tín hiệu vệ tinh mang chương trình được mã hóa.`],
+      [204,7,`Kiểu dáng công nghiệp được bảo hộ khi đáp ứng các điều kiện nào?`,[
+        `Có tính mới, tính sáng tạo và khả năng áp dụng công nghiệp.`,
+        `Có tính mới trên phạm vi thế giới.`,
+        `Chưa từng được bộc lộ công khai.`,
+        `Có khả năng sản xuất hàng loạt.`
+      ],0,`Điều 63 Luật SHTT quy định kiểu dáng công nghiệp được bảo hộ nếu đáp ứng đủ 3 điều kiện: có tính mới, có tính sáng tạo và có khả năng áp dụng công nghiệp.`],
+      [205,7,`Tên thương mại được bảo hộ khi:`,[
+        `Được đăng ký tại cơ quan nhà nước.`,
+        `Có khả năng phân biệt chủ thể kinh doanh mang tên đó với các chủ thể kinh doanh khác trong cùng lĩnh vực và khu vực kinh doanh.`,
+        `Được sử dụng rộng rãi.`,
+        `Có khả năng phân biệt và được sử dụng hợp pháp trong hoạt động kinh doanh.`
+      ],3,`Điều 6 khoản 3 điểm b và Điều 76 Luật SHTT quy định quyền đối với tên thương mại được xác lập trên cơ sở sử dụng hợp pháp tên thương mại đó và có khả năng phân biệt chủ thể kinh doanh trong cùng lĩnh vực, khu vực.`],
+      [206,7,`Đối tượng nào sau đây không được bảo hộ với danh nghĩa quyền tác giả?`,[
+        `Tác phẩm văn học, nghệ thuật, khoa học.`,
+        `Bài giảng, bài phát biểu.`,
+        `Tin tức thời sự thuần túy đưa tin.`,
+        `Chương trình máy tính, sưu tập dữ liệu.`
+      ],2,`Điều 15 khoản 1 Luật SHTT liệt kê tin tức thời sự thuần túy đưa tin (cùng văn bản quy phạm pháp luật, văn bản hành chính, quy trình/hệ thống/phương pháp) là đối tượng không thuộc phạm vi bảo hộ quyền tác giả.`],
+      [207,7,`Chủ sở hữu nhãn hiệu có quyền:`,[
+        `Sử dụng, cho phép người khác sử dụng nhãn hiệu.`,
+        `Ngăn cấm người khác sử dụng nhãn hiệu.`,
+        `Định đoạt nhãn hiệu.`,
+        `Cả A, B và C.`
+      ],3,`Điều 123 khoản 1 Luật SHTT quy định chủ sở hữu đối tượng sở hữu công nghiệp có các quyền sử dụng, cho phép sử dụng, ngăn cấm người khác sử dụng và định đoạt đối tượng đó.`],
+      [208,7,`Hành vi nào sau đây có thể bị coi là cạnh tranh không lành mạnh liên quan đến sở hữu trí tuệ?`,[
+        `Sử dụng chỉ dẫn thương mại gây nhầm lẫn.`,
+        `Đăng ký, chiếm giữ quyền sử dụng hoặc sử dụng tên miền trùng hoặc tương tự gây nhầm lẫn với nhãn hiệu, tên thương mại hoặc chỉ dẫn địa lý được bảo hộ với động cơ không lành mạnh.`,
+        `Quảng cáo nhằm so sánh trực tiếp, hạ bệ đối thủ cạnh tranh.`,
+        `Cả A, B và C.`
+      ],3,`Điều 130 Luật SHTT và Luật Cạnh tranh quy định các hành vi cạnh tranh không lành mạnh gồm sử dụng chỉ dẫn thương mại gây nhầm lẫn, chiếm giữ/sử dụng tên miền với dụng ý xấu và quảng cáo so sánh trực tiếp gây thiệt hại.`],
+      [209,7,`Quyền nhân thân của tác giả bao gồm:`,[
+        `Đặt tên cho tác phẩm.`,
+        `Đứng tên thật hoặc bút danh trên tác phẩm.`,
+        `Bảo vệ sự toàn vẹn của tác phẩm.`,
+        `Cả A, B và C.`
+      ],3,`Điều 19 Luật SHTT quy định quyền nhân thân của tác giả gồm: đặt tên, đứng tên thật/bút danh, công bố/cho phép công bố và bảo vệ sự toàn vẹn của tác phẩm.`],
+      [210,7,`Bí mật kinh doanh được bảo hộ khi đáp ứng điều kiện nào?`,[
+        `Không phải là hiểu biết thông thường và không dễ dàng có được.`,
+        `Khi được áp dụng trong kinh doanh sẽ tạo cho người nắm giữ lợi thế so với người không nắm giữ.`,
+        `Được chủ sở hữu bảo mật bằng các biện pháp cần thiết.`,
+        `Cả A, B và C.`
+      ],3,`Điều 84 Luật SHTT quy định đầy đủ 3 điều kiện để bí mật kinh doanh được bảo hộ tự động như nêu tại A, B và C.`],
+      [211,7,`Thời hạn bảo hộ quyền tác giả đối với tác phẩm điện ảnh, nhiếp ảnh, mỹ thuật ứng dụng, sân khấu là bao lâu?`,[
+        `50 năm kể từ khi tác phẩm được công bố lần đầu tiên.`,
+        `75 năm kể từ khi tác phẩm được công bố lần đầu tiên (đối với tác phẩm điện ảnh, nhiếp ảnh, mỹ thuật ứng dụng; nếu chưa công bố trong 25 năm kể từ khi định hình thì là 100 năm kể từ khi định hình).`,
+        `Suốt cuộc đời tác giả và 50 năm tiếp theo năm tác giả chết.`,
+        `30 năm kể từ ngày sáng tạo.`
+      ],1,`Điều 27 khoản 2 điểm a Luật SHTT quy định tác phẩm điện ảnh, nhiếp ảnh, mỹ thuật ứng dụng, tác phẩm khuyết danh có thời hạn bảo hộ 75 năm kể từ khi công bố lần đầu (hoặc 100 năm kể từ khi định hình nếu chưa công bố trong 25 năm đầu).`],
+      [212,7,`Chỉ dẫn địa lý là dấu hiệu dùng để chỉ sản phẩm có nguồn gốc từ:`,[
+        `Một quốc gia cụ thể.`,
+        `Một khu vực, địa phương, vùng lãnh thổ hay quốc gia cụ thể.`,
+        `Một doanh nghiệp nổi tiếng.`,
+        `Một cá nhân sáng tạo.`
+      ],1,`Điều 4 khoản 22 Luật SHTT định nghĩa chỉ dẫn địa lý là dấu hiệu dùng để chỉ nguồn gốc địa lý của sản phẩm từ khu vực, địa phương, vùng lãnh thổ hoặc quốc gia cụ thể.`],
+      [213,7,`Đối tượng nào sau đây không được bảo hộ với danh nghĩa sáng chế?`,[
+        `Quy trình sản xuất.`,
+        `Phát minh, lý thuyết khoa học, phương pháp toán học.`,
+        `Thiết bị, sản phẩm.`,
+        `Giải pháp kỹ thuật.`
+      ],1,`Điều 59 khoản 1 Luật SHTT loại trừ phát minh, lý thuyết khoa học, phương pháp toán học khỏi đối tượng được bảo hộ với danh nghĩa sáng chế.`],
+      [214,7,`Tác giả và chủ sở hữu quyền tác giả có thể là:`,[
+        `Luôn là một.`,
+        `Hai chủ thể khác nhau.`,
+        `Chỉ có thể là cá nhân.`,
+        `Chỉ có thể là tổ chức.`
+      ],1,`Tác giả là người trực tiếp sáng tạo ra tác phẩm (cá nhân), còn chủ sở hữu quyền tác giả có thể là chính tác giả hoặc tổ chức/cá nhân giao nhiệm vụ, giao kết hợp đồng hoặc nhận chuyển nhượng (hai chủ thể khác nhau).`],
+      [215,7,`Đối tượng nào sau đây được bảo hộ dưới danh nghĩa quyền liên quan?`,[
+        `Tác phẩm văn học.`,
+        `Cuộc biểu diễn của ca sĩ.`,
+        `Phần mềm máy tính.`,
+        `Kiểu dáng công nghiệp.`
+      ],1,`Điều 17 khoản 1 Luật SHTT quy định cuộc biểu diễn được bảo hộ quyền liên quan (A và C thuộc quyền tác giả, D thuộc sở hữu công nghiệp).`],
+      [216,7,`Quyền tài sản trong quyền tác giả có được chuyển nhượng không?`,[
+        `Không.`,
+        `Có.`,
+        `Chỉ được chuyển quyền sử dụng.`,
+        `Tùy trường hợp.`
+      ],1,`Điều 45 khoản 1 Luật SHTT cho phép tác giả, chủ sở hữu quyền tác giả chuyển nhượng một phần hoặc toàn bộ các quyền tài sản quy định tại Điều 20.`],
+      [217,7,`"Samsung", "Apple", "Google" là các ví dụ tiêu biểu về:`,[
+        `Sáng chế.`,
+        `Kiểu dáng công nghiệp.`,
+        `Nhãn hiệu.`,
+        `Chỉ dẫn địa lý.`
+      ],2,`Các dấu hiệu dùng để phân biệt hàng hóa, dịch vụ của doanh nghiệp này với doanh nghiệp khác là Nhãn hiệu (thương hiệu được bảo hộ dưới dạng nhãn hiệu).`],
+      [218,7,`Thời hạn bảo hộ của Bằng độc quyền sáng chế là bao nhiêu năm kể từ ngày nộp đơn?`,[
+        `10 năm.`,
+        `15 năm.`,
+        `20 năm.`,
+        `25 năm.`
+      ],2,`Điều 93 khoản 2 Luật SHTT quy định Bằng độc quyền sáng chế có hiệu lực từ ngày cấp và kéo dài đến hết 20 năm kể từ ngày nộp đơn.`],
+      [219,7,`Quyền nhân thân nào của tác giả không được chuyển giao cho người khác?`,[
+        `Quyền công bố tác phẩm.`,
+        `Quyền đặt tên cho tác phẩm; đứng tên thật hoặc bút danh; bảo vệ sự toàn vẹn của tác phẩm (trừ trường hợp có thỏa thuận khác theo luật định).`,
+        `Quyền làm tác phẩm phái sinh.`,
+        `Quyền cho thuê bản gốc hoặc bản sao chương trình máy tính.`
+      ],1,`Điều 45 khoản 2 Luật SHTT (sửa đổi 2022) quy định tác giả không được chuyển nhượng các quyền nhân thân tại các khoản 1, 2 và 4 Điều 19 (đặt tên, đứng tên, bảo vệ sự toàn vẹn), chỉ được chuyển nhượng quyền công bố tác phẩm.`],
+
+      // PHẦN 9: LUẬT THƯƠNG MẠI & DOANH NGHIỆP
+      [220,8,`Hoạt động thương mại là hoạt động nhằm mục đích:`,[
+        `Từ thiện.`,
+        `Sinh lợi.`,
+        `Quản lý nhà nước.`,
+        `Giao lưu văn hóa.`
+      ],1,`Điều 3 khoản 1 Luật Thương mại 2005 định nghĩa hoạt động thương mại là hoạt động nhằm mục đích sinh lợi, bao gồm mua bán hàng hóa, cung ứng dịch vụ, đầu tư, xúc tiến thương mại và các hoạt động khác.`],
+      [221,8,`Loại hình doanh nghiệp nào có chủ sở hữu phải chịu trách nhiệm vô hạn bằng toàn bộ tài sản của mình?`,[
+        `Công ty TNHH một thành viên.`,
+        `Công ty cổ phần.`,
+        `Doanh nghiệp tư nhân.`,
+        `Doanh nghiệp tư nhân (đối với chủ doanh nghiệp tư nhân) và công ty hợp danh (đối với thành viên hợp danh).`
+      ],3,`Theo Điều 177 và Điều 188 Luật Doanh nghiệp 2020, cả chủ doanh nghiệp tư nhân và thành viên hợp danh của công ty hợp danh đều chịu trách nhiệm bằng toàn bộ tài sản của mình về mọi hoạt động/nghĩa vụ của doanh nghiệp.`],
+      [222,8,`Người đại diện theo pháp luật của doanh nghiệp là:`,[
+        `Cá nhân đại diện cho doanh nghiệp thực hiện các quyền và nghĩa vụ phát sinh từ giao dịch của doanh nghiệp, đại diện cho doanh nghiệp với tư cách người yêu cầu giải quyết việc dân sự, nguyên đơn, bị đơn, người có quyền lợi, nghĩa vụ liên quan trước Trọng tài, Tòa án.`,
+        `Chủ tịch công đoàn cơ sở.`,
+        `Kế toán trưởng.`,
+        `Cổ đông lớn nhất.`
+      ],0,`Điều 12 khoản 1 Luật Doanh nghiệp 2020 định nghĩa đầy đủ về người đại diện theo pháp luật của doanh nghiệp đúng như phương án A.`],
+      [223,8,`Mức phạt vi phạm hợp đồng thương mại tối đa đối với một nghĩa vụ hợp đồng vi phạm (trừ trường hợp pháp luật có quy định khác) là bao nhiêu?`,[
+        `8% giá trị phần nghĩa vụ hợp đồng bị vi phạm.`,
+        `12% giá trị hợp đồng.`,
+        `Không giới hạn.`,
+        `Do hai bên tự thỏa thuận.`
+      ],0,`Điều 301 Luật Thương mại 2005 quy định mức phạt đối với vi phạm nghĩa vụ hợp đồng do các bên thỏa thuận, nhưng không quá 8% giá trị phần nghĩa vụ hợp đồng bị vi phạm (trừ trường hợp quy định tại Điều 266 về giám định sai).`],
+      [224,8,`Công ty Cổ phần bắt buộc phải có tối thiểu bao nhiêu cổ đông?`,[
+        `02 cổ đông.`,
+        `03 cổ đông.`,
+        `05 cổ đông.`,
+        `07 cổ đông.`
+      ],1,`Điều 111 khoản 1 điểm b Luật Doanh nghiệp 2020 quy định công ty cổ phần phải có tối thiểu 03 cổ đông và không hạn chế số lượng tối đa.`],
+      [225,8,`Loại hình doanh nghiệp nào được phép phát hành cổ phiếu?`,[
+        `Công ty TNHH.`,
+        `Doanh nghiệp tư nhân.`,
+        `Công ty Cổ phần.`,
+        `Công ty Hợp danh.`
+      ],2,`Theo Luật Doanh nghiệp 2020, chỉ Công ty Cổ phần mới được quyền phát hành cổ phần (cổ phiếu) các loại để huy động vốn.`],
+      [226,8,`Phá sản là tình trạng doanh nghiệp, hợp tác xã:`,[
+        `Thua lỗ 3 năm liên tiếp.`,
+        `Mất khả năng thanh toán.`,
+        `Mất khả năng thanh toán và bị Tòa án nhân dân ra quyết định tuyên bố phá sản.`,
+        `Chủ doanh nghiệp bỏ trốn.`
+      ],2,`Điều 4 khoản 2 Luật Phá sản 2014 định nghĩa phá sản là tình trạng doanh nghiệp, hợp tác xã mất khả năng thanh toán và bị Tòa án nhân dân ra quyết định tuyên bố phá sản.`],
+      [227,8,`Doanh nghiệp tư nhân có tư cách pháp nhân không?`,[
+        `Có.`,
+        `Không.`,
+        `Tùy trường hợp đăng ký.`,
+        `Có sau 3 năm hoạt động.`
+      ],1,`Theo Điều 188 Luật Doanh nghiệp 2020, doanh nghiệp tư nhân không có tài sản độc lập hoàn toàn với chủ sở hữu và chủ DNTN chịu trách nhiệm vô hạn, nên không có tư cách pháp nhân.`],
+      [228,8,`Thành viên của Công ty TNHH chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của công ty như thế nào?`,[
+        `Chịu trách nhiệm vô hạn.`,
+        `Chịu trách nhiệm hữu hạn trong phạm vi số vốn đã góp vào công ty.`,
+        `Chịu trách nhiệm bằng toàn bộ tài sản cá nhân.`,
+        `Không chịu trách nhiệm.`
+      ],1,`Điều 46 và Điều 74 Luật Doanh nghiệp 2020 quy định thành viên/chủ sở hữu công ty TNHH chịu trách nhiệm về các khoản nợ và nghĩa vụ tài sản khác của công ty trong phạm vi số vốn đã góp (hoặc cam kết góp).`],
+      [229,8,`Theo Luật Doanh nghiệp (sửa đổi, bổ sung năm 2025), doanh nghiệp có nghĩa vụ thu thập, cập nhật, lưu giữ thông tin về chủ thể nào?`,[
+        `Khách hàng thân thiết.`,
+        `Chủ sở hữu hưởng lợi của doanh nghiệp.`,
+        `Toàn bộ người lao động thời vụ.`,
+        `Nhà cung cấp nước ngoài.`
+      ],1,`Luật sửa đổi, bổ sung một số điều của Luật Doanh nghiệp năm 2025 bổ sung khái niệm và nghĩa vụ của doanh nghiệp trong việc thu thập, cập nhật, lưu giữ thông tin về chủ sở hữu hưởng lợi nhằm minh bạch hóa và phòng chống rửa tiền.`],
+      [230,8,`Thời hiệu khởi kiện áp dụng đối với các tranh chấp thương mại (trừ trường hợp pháp luật có quy định khác) theo Luật Thương mại là bao nhiêu năm?`,[
+        `01 năm.`,
+        `02 năm kể từ thời điểm quyền và lợi ích hợp pháp bị xâm phạm.`,
+        `03 năm.`,
+        `05 năm.`
+      ],1,`Điều 319 Luật Thương mại 2005 quy định thời hiệu khởi kiện áp dụng đối với các tranh chấp thương mại là 02 năm kể từ thời điểm quyền và lợi ích hợp pháp bị xâm phạm (trừ trường hợp quy định tại điểm e khoản 1 Điều 237 về dịch vụ logistics là 9 tháng).`],
+
+      // PHẦN 10: LUẬT ĐẤT ĐAI & MÔI TRƯỜNG
+      [231,9,`Đất đai ở Việt Nam thuộc sở hữu của ai?`,[
+        `Sở hữu tư nhân.`,
+        `Sở hữu của người sử dụng đất.`,
+        `Sở hữu toàn dân do Nhà nước đại diện chủ sở hữu và thống nhất quản lý.`,
+        `Sở hữu tập thể.`
+      ],2,`Điều 53 Hiến pháp 2013 và Điều 12 Luật Đất đai 2024 khẳng định đất đai thuộc sở hữu toàn dân do Nhà nước đại diện chủ sở hữu và thống nhất quản lý.`],
+      [232,9,`Trong đời sống pháp lý, "Sổ đỏ" thường dùng để chỉ loại giấy tờ chứng nhận nào?`,[
+        `Giấy chứng nhận quyền sở hữu nhà ở.`,
+        `Giấy chứng nhận quyền sử dụng đất.`,
+        `Giấy chứng nhận quyền sở hữu nhà ở và quyền sử dụng đất ở.`,
+        `Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất (theo Luật Đất đai 2024).`
+      ],3,`Theo Luật Đất đai 2024 (Điều 3 khoản 21), tên gọi chính thức của "Sổ đỏ" là Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất.`],
+      [233,9,`"Phát triển bền vững" là nguyên tắc cơ bản trong:`,[
+        `Bảo vệ môi trường.`,
+        `Luật hình sự.`,
+        `Luật dân sự.`,
+        `Luật lao động.`
+      ],0,`Điều 4 Luật Bảo vệ môi trường 2020 xác định bảo vệ môi trường phải gắn kết hài hòa với phát triển kinh tế, bảo đảm quyền được sống trong môi trường trong lành, phục vụ phát triển bền vững.`],
+      [234,9,`Người sử dụng đất có các quyền nào sau đây?`,[
+        `Chuyển đổi, chuyển nhượng.`,
+        `Cho thuê, cho thuê lại.`,
+        `Thừa kế, tặng cho, thế chấp.`,
+        `Tất cả các quyền trên (tùy thuộc vào hình thức sử dụng đất và quy định của Luật Đất đai 2024).`
+      ],3,`Điều 27 Luật Đất đai 2024 quy định người sử dụng đất được thực hiện các quyền chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế, tặng cho, thế chấp, góp vốn bằng quyền sử dụng đất khi đáp ứng đủ điều kiện theo loại hình sử dụng.`],
+      [235,9,`Cơ quan nào có thẩm quyền giao đất, cho thuê đất đối với tổ chức trong nước theo Luật Đất đai 2024?`,[
+        `UBND cấp xã.`,
+        `UBND cấp tỉnh.`,
+        `Chính phủ.`,
+        `Bộ Nông nghiệp và Môi trường.`
+      ],1,`Điều 123 khoản 1 Luật Đất đai 2024 quy định Ủy ban nhân dân cấp tỉnh quyết định giao đất, cho thuê đất, cho phép chuyển mục đích sử dụng đất đối với tổ chức trong nước.`],
+      [236,9,`Hành vi nào bị nghiêm cấm trong lĩnh vực đất đai theo Luật Đất đai 2024?`,[
+        `Lấn đất, chiếm đất, hủy hoại đất.`,
+        `Vi phạm quy định của pháp luật về quản lý nhà nước về đất đai (như sử dụng đất không đúng mục đích, không đăng ký đất đai theo quy định...).`,
+        `Cản trở, gây khó khăn cho việc thực hiện quyền của người sử dụng đất.`,
+        `Cả A, B và C.`
+      ],3,`Điều 11 Luật Đất đai 2024 quy định nghiêm cấm toàn bộ các hành vi lấn chiếm, hủy hoại đất, vi phạm quản lý nhà nước về đất đai và cản trở việc thực hiện quyền của người sử dụng đất.`],
+      [237,9,`Nhà nước thu hồi đất trong trường hợp nào theo Luật Đất đai 2024?`,[
+        `Vì mục đích quốc phòng, an ninh.`,
+        `Để phát triển kinh tế - xã hội vì lợi ích quốc gia, công cộng.`,
+        `Do vi phạm pháp luật về đất đai hoặc chấm dứt việc sử dụng đất theo pháp luật, tự nguyện trả lại đất, có nguy cơ đe dọa tính mạng con người...`,
+        `Cả A, B và C.`
+      ],3,`Các Điều 78, 79, 81, 82 Luật Đất đai 2024 quy định đầy đủ các trường hợp Nhà nước thu hồi đất nêu tại A, B và C.`],
+      [238,9,`Theo Luật Bảo vệ môi trường 2020, dự án đầu tư được phân loại theo mức độ tác động môi trường gồm mấy nhóm?`,[
+        `02 nhóm.`,
+        `03 nhóm.`,
+        `04 nhóm (nhóm I, nhóm II, nhóm III, nhóm IV).`,
+        `05 nhóm.`
+      ],2,`Điều 28 Luật Bảo vệ môi trường 2020 phân loại dự án đầu tư theo mức độ tác động môi trường thành 4 nhóm: Nhóm I (nguy cơ tác động xấu mức độ cao), Nhóm II (có nguy cơ), Nhóm III (ít có nguy cơ) và Nhóm IV (không có nguy cơ).`],
+      [239,9,`Giấy phép môi trường do cơ quan nào cấp theo quy định của Luật Bảo vệ môi trường?`,[
+        `Chỉ có Bộ Nông nghiệp và Môi trường.`,
+        `Chỉ có UBND cấp tỉnh.`,
+        `Cơ quan có thẩm quyền theo phân cấp của pháp luật về bảo vệ môi trường (gồm Bộ chuyên ngành/cấp tỉnh/cấp địa phương tùy dự án).`,
+        `Tòa án nhân dân.`
+      ],2,`Điều 41 Luật Bảo vệ môi trường 2020 phân cấp thẩm quyền cấp giấy phép môi trường cho Bộ quản lý chuyên ngành (Bộ Tài nguyên & Môi trường / Bộ Nông nghiệp & Môi trường, Bộ Quốc phòng, Bộ Công an) và UBND cấp tỉnh/cấp địa phương tùy quy mô, tính chất dự án.`]
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+    let appState = {
+      mode: 'focus', // 'focus' | 'list'
+      partFilter: 'all',
+      statusFilter: 'all',
+      search: '',
+      currentId: 1,
+      answers: {}, // { [id]: selectedIdx }
+      bookmarks: {}, // { [id]: true }
+      revealAllInList: true,
+      listLimit: 30
+    };
+    let filteredQuestions = [];
+    let saveTimer = null;
+
+    function getFiltered() {
+      const qTerm = appState.search.trim().toLowerCase();
+      return QUESTIONS.filter(q => {
+        if (appState.partFilter !== 'all' && q[1] !== Number(appState.partFilter)) return false;
+        const ans = appState.answers[q[0]];
+        const isMarked = !!appState.bookmarks[q[0]];
+        if (appState.statusFilter === 'unanswered' && ans !== undefined) return false;
+        if (appState.statusFilter === 'wrong' && (ans === undefined || ans === q[4])) return false;
+        if (appState.statusFilter === 'marked' && !isMarked) return false;
+        if (qTerm) {
+          const hay = (`câu ${q[0]} ${q[2]} ${q[3].join(' ')} ${q[5]}`).toLowerCase();
+          if (!hay.includes(qTerm)) return false;
+        }
+        return true;
+      });
+    }
+
+    function scheduleSave() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState({
+              mode: appState.mode,
+              partFilter: appState.partFilter,
+              statusFilter: appState.statusFilter,
+              currentId: appState.currentId,
+              answers: appState.answers,
+              bookmarks: appState.bookmarks,
+              revealAllInList: appState.revealAllInList
+            });
+          } catch (e) {
+            // ignore transient save errors
+          }
+        }
+      }, 150);
+    }
+
+    function updateMetrics() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      let wrong = 0;
+      let marked = 0;
+      for (const q of QUESTIONS) {
+        const a = appState.answers[q[0]];
+        if (a !== undefined) {
+          answered++;
+          if (a === q[4]) correct++;
+          else wrong++;
+        }
+        if (appState.bookmarks[q[0]]) marked++;
+      }
+      const pct = Math.round((answered / total) * 100);
+      const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      const elAns = document.getElementById('stat-answered');
+      const elPct = document.getElementById('stat-pct');
+      const elBar = document.getElementById('stat-bar');
+      const elCor = document.getElementById('stat-correct');
+      const elAcc = document.getElementById('stat-acc');
+      const elWrg = document.getElementById('stat-wrong');
+      const elMrk = document.getElementById('stat-marked');
+      const elScp = document.getElementById('stat-scope');
+
+      if (elAns) elAns.textContent = `${answered} / ${total}`;
+      if (elPct) elPct.textContent = `${pct}%`;
+      if (elBar) elBar.style.width = `${pct}%`;
+      if (elCor) elCor.textContent = `${correct}`;
+      if (elAcc) elAcc.textContent = `${acc}% chính xác`;
+      if (elWrg) elWrg.textContent = `${wrong}`;
+      if (elMrk) elMrk.textContent = `${marked}`;
+      if (elScp) elScp.textContent = `Đang xem: ${filteredQuestions.length} câu`;
+    }
+
+    function renderQuestionCardHtml(q, showAlways) {
+      const id = q[0];
+      const partName = PARTS[q[1]];
+      const opts = q[3];
+      const correctIdx = q[4];
+      const exp = q[5];
+      const userAns = appState.answers[id];
+      const isAnswered = userAns !== undefined;
+      const reveal = isAnswered || showAlways;
+      const isMarked = !!appState.bookmarks[id];
+
+      let optsHtml = '';
+      for (let i = 0; i < opts.length; i++) {
+        let cls = 'opt-btn';
+        let statusText = '';
+        if (reveal) {
+          cls += ' locked';
+          if (i === correctIdx) {
+            cls += ' correct';
+            statusText = isAnswered && userAns === i ? 'Đáp án đúng ✓' : 'Đáp án đúng';
+          } else if (isAnswered && userAns === i) {
+            cls += ' wrong';
+            statusText = 'Bạn chọn ✕';
+          }
+        }
+        optsHtml += `
+          <button type="button" class="${cls}" onclick="selectAnswer(${id}, ${i})">
+            <span class="opt-letter">${LETTERS[i]}</span>
+            <span class="opt-text">${escapeHtml(opts[i])}</span>
+            <span class="opt-status">${statusText}</span>
+          </button>`;
+      }
+
+      let expHtml = '';
+      if (reveal) {
+        const isCorrect = isAnswered && userAns === correctIdx;
+        const headLabel = isAnswered
+          ? (isCorrect ? `Chính xác — Đáp án ${LETTERS[correctIdx]}` : `Chưa chính xác — Đáp án đúng là ${LETTERS[correctIdx]}`)
+          : `Đáp án đúng: ${LETTERS[correctIdx]}`;
+        const boxCls = isAnswered && !isCorrect ? 'exp-box wrong-tone' : 'exp-box';
+        expHtml = `
+          <div class="${boxCls}">
+            <div class="exp-head">
+              <span>${headLabel}</span>
+              ${isAnswered ? `<button type="button" class="bookmark-btn" onclick="clearSingleAnswer(${id})">Làm lại câu này</button>` : ''}
+            </div>
+            <p class="exp-body">${escapeHtml(exp)}</p>
+          </div>`;
+      }
+
+      return `
+        <article class="q-card" data-qid="${id}">
+          <div class="q-meta">
+            <div class="q-tags">
+              <span class="q-num-badge">Câu ${id}</span>
+              <span class="q-part-label">${escapeHtml(partName)}</span>
+            </div>
+            <button type="button" class="bookmark-btn ${isMarked ? 'active' : ''}" onclick="toggleBookmark(${id})" aria-pressed="${isMarked ? 'true' : 'false'}">
+              ${isMarked ? '★ Đã đánh dấu' : '☆ Đánh dấu'}
+            </button>
+          </div>
+          <h2 class="q-text">${escapeHtml(q[2])}</h2>
+          <div class="options-list">${optsHtml}</div>
+          ${expHtml}
+        </article>`;
+    }
+
+    function renderFocusView() {
+      const mainEl = document.getElementById('focus-main');
+      const gridEl = document.getElementById('num-grid');
+      const countEl = document.getElementById('grid-count-label');
+      if (!mainEl || !gridEl || !countEl) return;
+
+      countEl.textContent = `${filteredQuestions.length} câu`;
+
+      if (filteredQuestions.length === 0) {
+        mainEl.innerHTML = `
+          <div class="empty-state">
+            <p>Không tìm thấy câu hỏi nào khớp với bộ lọc hiện tại.</p>
+            <button type="button" class="btn btn-primary" onclick="clearFilters()">Xem lại tất cả 239 câu</button>
+          </div>`;
+        gridEl.innerHTML = '';
+        return;
+      }
+
+      let idx = filteredQuestions.findIndex(q => q[0] === appState.currentId);
+      if (idx === -1) {
+        idx = 0;
+        appState.currentId = filteredQuestions[0][0];
+      }
+      const q = filteredQuestions[idx];
+      const hasPrev = idx > 0;
+      const hasNext = idx < filteredQuestions.length - 1;
+
+      mainEl.innerHTML = renderQuestionCardHtml(q, false) + `
+        <div class="q-nav" style="margin-top: var(--space-md);">
+          <button type="button" class="btn" onclick="stepQuestion(-1)" ${hasPrev ? '' : 'disabled'}>← Câu trước</button>
+          <span class="kbd-hint">Phím tắt: 1–4 chọn đáp án · ← / → chuyển câu · B đánh dấu</span>
+          <button type="button" class="btn btn-primary" onclick="stepQuestion(1)" ${hasNext ? '' : 'disabled'}>Câu tiếp →</button>
+        </div>`;
+
+      let gridHtml = '';
+      for (const item of filteredQuestions) {
+        const id = item[0];
+        const ans = appState.answers[id];
+        let cls = 'num-cell';
+        if (id === appState.currentId) cls += ' current';
+        else if (ans !== undefined) cls += (ans === item[4] ? ' ok' : ' bad');
+        if (appState.bookmarks[id]) cls += ' marked';
+        gridHtml += `<button type="button" class="${cls}" onclick="jumpToQuestion(${id})">${id}</button>`;
+      }
+      gridEl.innerHTML = gridHtml;
+    }
+
+    function renderListView() {
+      const container = document.getElementById('list-container');
+      const sumLabel = document.getElementById('list-summary-label');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+      const revealBtn = document.getElementById('toggle-reveal-btn');
+      if (!container || !sumLabel || !loadMoreBtn || !revealBtn) return;
+
+      revealBtn.textContent = `Hiện sẵn đáp án & giải thích: ${appState.revealAllInList ? 'BẬT' : 'TẮT'}`;
+
+      if (filteredQuestions.length === 0) {
+        sumLabel.textContent = '0 câu hỏi';
+        loadMoreBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>Không có câu hỏi nào phù hợp với từ khóa hoặc trạng thái đang chọn.</p>
+            <button type="button" class="btn btn-primary" onclick="clearFilters()">Đặt lại bộ lọc</button>
+          </div>`;
+        return;
+      }
+
+      const slice = filteredQuestions.slice(0, appState.listLimit);
+      sumLabel.textContent = `Đang hiển thị ${slice.length} / ${filteredQuestions.length} câu hỏi`;
+
+      if (filteredQuestions.length > appState.listLimit) {
+        loadMoreBtn.classList.remove('hidden');
+        loadMoreBtn.textContent = `Xem thêm (${filteredQuestions.length - appState.listLimit} câu còn lại)`;
+      } else {
+        loadMoreBtn.classList.add('hidden');
+      }
+
+      let html = '';
+      for (const q of slice) {
+        html += renderQuestionCardHtml(q, appState.revealAllInList);
+      }
+      container.innerHTML = html;
+    }
+
+    function renderAll() {
+      filteredQuestions = getFiltered();
+      updateMetrics();
+
+      const focusView = document.getElementById('focus-view');
+      const listView = document.getElementById('list-view');
+      const focusBtn = document.getElementById('mode-focus-btn');
+      const listBtn = document.getElementById('mode-list-btn');
+      if (!focusView || !listView || !focusBtn || !listBtn) return;
+
+      if (appState.mode === 'focus') {
+        focusView.classList.remove('hidden');
+        listView.classList.add('hidden');
+        focusBtn.classList.add('active');
+        listBtn.classList.remove('active');
+        renderFocusView();
+      } else {
+        focusView.classList.add('hidden');
+        listView.classList.remove('hidden');
+        focusBtn.classList.remove('active');
+        listBtn.classList.add('active');
+        renderListView();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setMode(mode) {
+      appState.mode = mode;
+      renderAll();
+      scheduleSave();
+    }
+
+    function applyFilters() {
+      const partEl = document.getElementById('part-select');
+      const statusEl = document.getElementById('status-select');
+      const searchEl = document.getElementById('search-input');
+      if (partEl) appState.partFilter = partEl.value;
+      if (statusEl) appState.statusFilter = statusEl.value;
+      if (searchEl) appState.search = searchEl.value;
+      appState.listLimit = 30;
+      renderAll();
+      scheduleSave();
+    }
+
+    function clearFilters() {
+      appState.partFilter = 'all';
+      appState.statusFilter = 'all';
+      appState.search = '';
+      appState.listLimit = 30;
+      const partEl = document.getElementById('part-select');
+      const statusEl = document.getElementById('status-select');
+      const searchEl = document.getElementById('search-input');
+      if (partEl) partEl.value = 'all';
+      if (statusEl) statusEl.value = 'all';
+      if (searchEl) searchEl.value = '';
+      renderAll();
+      scheduleSave();
+    }
+
+    function selectAnswer(id, optIdx) {
+      appState.answers[id] = optIdx;
+      renderAll();
+      scheduleSave();
+    }
+
+    function clearSingleAnswer(id) {
+      delete appState.answers[id];
+      renderAll();
+      scheduleSave();
+    }
+
+    function toggleBookmark(id) {
+      if (appState.bookmarks[id]) delete appState.bookmarks[id];
+      else appState.bookmarks[id] = true;
+      renderAll();
+      scheduleSave();
+    }
+
+    function stepQuestion(delta) {
+      if (filteredQuestions.length === 0) return;
+      const idx = filteredQuestions.findIndex(q => q[0] === appState.currentId);
+      const nextIdx = Math.max(0, Math.min(filteredQuestions.length - 1, (idx === -1 ? 0 : idx) + delta));
+      appState.currentId = filteredQuestions[nextIdx][0];
+      renderFocusView();
+      scheduleSave();
+    }
+
+    function jumpToQuestion(id) {
+      appState.currentId = id;
+      renderFocusView();
+      scheduleSave();
+    }
+
+    function toggleRevealAll() {
+      appState.revealAllInList = !appState.revealAllInList;
+      renderListView();
+      scheduleSave();
+    }
+
+    function loadMoreList() {
+      appState.listLimit += 50;
+      renderListView();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-danger-armed');
+        btn.textContent = 'Nhấn lại để xác nhận xóa';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-danger-armed');
+            btn.textContent = 'Xóa tiến độ';
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-danger-armed');
+      btn.textContent = 'Xóa tiến độ';
+      appState.answers = {};
+      appState.bookmarks = {};
+      appState.currentId = 1;
+      renderAll();
+      scheduleSave();
+    }
+
+    function populatePartOptions() {
+      const partEl = document.getElementById('part-select');
+      if (!partEl) return;
+      const counts = new Array(PARTS.length).fill(0);
+      for (const q of QUESTIONS) counts[q[1]]++;
+      for (let i = 0; i < PARTS.length; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = `${PARTS[i]} (${counts[i]} câu)`;
+        partEl.appendChild(opt);
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (appState.mode !== 'focus') return;
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepQuestion(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepQuestion(-1);
+      } else if (['1', '2', '3', '4'].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (filteredQuestions.some(q => q[0] === appState.currentId)) {
+          selectAnswer(appState.currentId, idx);
+        }
+      } else if (e.key === 'b' || e.key === 'B') {
+        if (filteredQuestions.some(q => q[0] === appState.currentId)) {
+          toggleBookmark(appState.currentId);
+        }
+      }
+    });
+
+    async function initApp() {
+      populatePartOptions();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.mode === 'focus' || saved.mode === 'list') appState.mode = saved.mode;
+            if (saved.partFilter !== undefined) appState.partFilter = String(saved.partFilter);
+            if (saved.statusFilter !== undefined) appState.statusFilter = String(saved.statusFilter);
+            if (typeof saved.currentId === 'number') appState.currentId = saved.currentId;
+            if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+            if (saved.bookmarks && typeof saved.bookmarks === 'object') appState.bookmarks = saved.bookmarks;
+            if (typeof saved.revealAllInList === 'boolean') appState.revealAllInList = saved.revealAllInList;
+          }
+        } catch (e) {
+          // fallback to clean initial state
+        }
+      }
+
+      const partEl = document.getElementById('part-select');
+      const statusEl = document.getElementById('status-select');
+      if (partEl) partEl.value = appState.partFilter;
+      if (statusEl) statusEl.value = appState.statusFilter;
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
